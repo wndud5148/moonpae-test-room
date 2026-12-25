@@ -270,131 +270,132 @@ details summary{cursor:pointer;padding:8px 0}details input{margin-top:6px}#boxPi
 .paper.big{cursor:default;text-align:center;padding:26px 24px;display:flex;flex-direction:column;gap:6px;box-sizing:border-box}.paper.big b{font-size:30px}.paper.big small{color:#9a6b1f;font-size:18px}.paper.big span{font-size:17px;font-weight:400}
 .rest{background:#0b0f12;align-items:center;justify-content:center;text-align:center;gap:20px}.rest .btn{max-width:260px}
 .tgl{flex:0 0 auto;display:flex;flex-wrap:nowrap;gap:5px}.tgl .toggle{white-space:nowrap;padding-left:9px;padding-right:9px}
+
+/* v2.0 */
+.plateName{width:150px;height:46px;margin:8px auto 0;background:#f1e4c3;border:2px solid #6e5020;border-radius:6px;display:flex;align-items:center;justify-content:center}
+.plateName svg{height:40px;max-width:140px}.plateName polyline,.endPlate polyline{fill:none;stroke:#3b2a10;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.endPlate{background:#f1e4c3;border:3px solid #6e5020;border-radius:10px;padding:18px;display:flex;justify-content:center}.endPlate svg{width:100%;max-width:320px;height:auto}
+.endPlate polyline{stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset .5s linear,opacity .1s linear .5s}.endPlate polyline.gone{stroke-dashoffset:-1;opacity:0}
+.nameCan{width:100%;height:auto;display:block;background:#f1e4c3;border:3px solid #6e5020;border-radius:10px;touch-action:none;cursor:crosshair}#nameBox{display:flex;flex-direction:column;gap:12px}
+.lampbox{position:fixed;inset:0;z-index:60;background:#fff;color:#8a8a8a;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:max(10px,env(safe-area-inset-top,0px)) 12px max(14px,env(safe-area-inset-bottom,0px));font-size:13px;user-select:none;-webkit-user-select:none}
+.lampbox p{margin:0;color:#767676}.lampbox button{font:inherit;color:#595959;background:#fff;border:1px solid #bbb;border-radius:20px;min-height:44px;padding:0 20px;touch-action:none}
+.lamp{background:#fffdf2;color:#6b6250;border-radius:8px;min-height:130px;display:flex;align-items:flex-end;justify-content:center;padding:10px;font-size:13px;margin:10px 0;box-sizing:border-box;width:100%}
+.nine{position:relative;display:grid;grid-template-columns:repeat(3,1fr);width:min(270px,86%);aspect-ratio:1;background:#f4efe2;border-radius:6px;box-shadow:0 3px 10px rgba(0,0,0,.45)}
+.nine button{border:1px solid #cfc6b0;background:none;color:#1d2730;font-family:"Nanum Myeongjo",serif;font-weight:700;font-size:32px;cursor:pointer;transition:background .5s,opacity 1.2s;position:relative;z-index:1}
+.nine button.past{opacity:.22;cursor:default}.nine button.lit{background:#ffe08a}
+.nine svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.nine polyline{fill:none;stroke:#9a6b1f;stroke-width:.05;opacity:.35;stroke-linejoin:round;stroke-linecap:round}
+#letterEx .handw{font-size:17px}.hint svg{max-width:100%;height:auto}#prPiano button{min-height:84px}
+.nameCan{box-sizing:border-box}.caption:empty{display:none}
 </style>
 
 <div class="app" id="app">
   <div class="top">
-    <span class="brand">▣ 자정의 문패 v1.9.1</span>
+    <span class="brand">▣ 자정의 문패 v2.0</span>
     <span class="timer" id="timer" hidden>--:--</span>
     <span class="tgl"><button class="toggle" id="restBtn" type="button" hidden>⏸ 쉬기</button><button class="toggle" id="bgmBtn" aria-pressed="true" type="button">음악</button><button class="toggle" id="muteBtn" aria-pressed="false" type="button">자막만</button></span>
   </div>
   <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+  <div class="plateName" id="plateName" hidden></div>
   <p class="warnbar" id="inappWarn" hidden>카카오톡·인스타그램 같은 앱 안의 브라우저예요. 여기서는 준비한 사진이 사라지거나 카메라가 안 될 수 있어요. 오른쪽 위 메뉴의 <b>"다른 브라우저로 열기"</b>로 Safari나 Chrome에서 열어 주세요.</p>
   <p class="warnbar" id="saveWarn" hidden>저장 공간이 부족해 새로고침하면 이어서 하기가 안 될 수 있어요. 이 창을 닫지 마세요.</p>
 
-  <p class="warnbar" id="oldSave" hidden>키트와 이야기가 새 판(v1.9.1)으로 바뀌었어요. 예전 준비는 이어서 할 수 없으니, 새 키트를 뽑아 새로 준비해 주세요.</p>
+  <p class="warnbar" id="oldSave" hidden>키트와 이야기가 새 판(v2.0)으로 바뀌었어요. 예전 준비는 이어서 할 수 없으니, 새 키트를 뽑아 새로 준비해 주세요.</p>
 
   <!-- 시작 -->
   <section class="screen" id="s-start">
     <div class="mask" aria-hidden="true"></div>
     <h1>자정의 문패</h1>
-    <p class="muted">그 사람이 당신에게 주고 싶은 것이 몇 가지 있습니다. 그냥 건네기는 쑥스러워서, 종이에 가려 적어 집 안의 문마다 맡겨 두었습니다. 어디 있는지 아는 건 현관의 문패뿐인데, 문패는 오늘 자정이면 다 잊습니다.</p>
+    <p class="muted">그 사람이 당신에게 주고 싶은 말이 있습니다. 그냥 건네기는 쑥스러워서, 종이에 가려 적어 집 안의 문마다 맡겨 두었습니다. 어디 있는지 아는 건 현관의 문패뿐인데, 문패는 오늘 자정이면 다 잊습니다.</p>
     <div class="panel">
       <span class="label">이렇게 진행해요</span>
-      <p class="small"><b>숨기는 사람(호스트) 1명</b>이 플레이어가 없을 때 준비하고(빠른 준비 약 40분 · 정성 준비 약 70분), <b>플레이어 1~3명</b>이 휴대폰 1대로 약 60~90분 풉니다. 선물이라면 숨기는 사람과 푸는 사람이 달라야 해요. 플레이 중에는 함께 풀지 말고 곁에서 지켜봐 주세요. 플레이어가 부르면 키트 표지의 <b>호스트 말 카드</b>에서 한 줄만 건네면 됩니다.</p>
+      <p class="small"><b>숨기는 사람(호스트) 1명</b>이 플레이어가 없을 때 준비하고(인쇄 빼고 전날 약 30분, 당일 약 25분), <b>플레이어 1~3명</b>이 휴대폰 1대로 약 60~90분 풉니다. 숨기는 사람과 푸는 사람은 달라야 해요. 창밖이 어두운 저녁에 하기를 권해요. 플레이 중에는 함께 풀지 말고 곁에서 지켜봐 주세요. 플레이어가 부르면 키트 표지의 <b>호스트 말 카드</b>에서 한 줄만 건네면 됩니다.</p>
     </div>
     <div class="panel">
       <span class="label">준비물</span>
       <p class="small"><b>인쇄 키트가 꼭 필요합니다.</b> 종이를 접고, 빛에 비추고, 카메라로 비추는 퍼즐이라 화면만으로는 풀 수 없어요. 받은 종이는 끝까지 들고 다녀 주세요. 막히면 힌트를 써도 괜찮아요.</p>
-      <p class="small">휴대폰 1대 · <b>인쇄 키트 A4 7장</b>(표지 별도) · 3자리 번호 자물쇠와 파우치 1개(없으면 봉투) · 가위 · 펜 · 투명 테이프 · 비누 · 선택: 숨겨 둘 작은 선물</p>
+      <p class="small">휴대폰 1대 · <b>인쇄 키트 A4 8장</b>(표지 별도, 일반 복사용지) · 3자리 번호 자물쇠와 파우치 1개(없으면 봉투) · 가위 · 펜 · 투명 테이프 · 선택: 비누(거울에 직접 그릴 때), 숨겨 둘 작은 선물</p>
     </div>
     <button class="btn" id="goSetup" type="button">호스트 준비 시작</button>
     <button class="btn ghost" id="resumeBtn" type="button" hidden>이어서 하기</button>
   </section>
 
-  <!-- 호스트 준비 (전날: 이야기 → 인쇄 → 거울 시험 → 자물쇠 → 숨길 자리 / 당일: 카메라 → 거울 그림 → 봉투 놓기 → 엔딩) -->
+  <!-- 호스트 준비 (전날: 인쇄 → 손글씨 → 상자 → 자리 / 당일: 놓기 → 카메라 → 고를 것 → 당신이 할 일) -->
   <section class="screen" id="s-setup" hidden>
-    <span class="label">호스트 전용 · 플레이어가 없을 때 · 빠른 준비 약 40분 / 정성 준비 약 70분</span>
-    <h2>전하고 싶은 것을 종이에 가려 적어, 집 안의 문마다 맡겨 주세요</h2>
-    <p class="small"><b>할 일은 셋:</b> ① 전날 첫날 날짜를 적고 종이를 뽑는다 ② 당일 봉투를 놓고 체크한다 ③ 엔딩을 고른다. 입력은 바로 저장되니, <b>전날 할 일</b>만 하고 닫아도 됩니다. 당일 "이어서 하기"로 돌아오세요. 이 화면이 유일한 순서표예요(키트 표지는 요약).</p>
-    <p class="small">문패는 <b>당신이 실제로 한 일</b>만 말합니다: 종이를 적어 문마다 맡겼고, 상자를 잠갔다. 두 사람의 지난 이야기는 당신이 여기 적은 것만 나와요. 플레이어가 "이거 진짜야?" 하고 물으면 "응, 내가 숨겼어"라고 하면 됩니다.</p>
-    <div class="panel"><h3>처음이라면 · 빠른 준비 (약 40분)</h3><p class="small">거울은 앱 그림으로, 숨길 자리는 추천 자리로 채웁니다. 비누 거울·사진·장면별 한 줄은 나중에 더해도 돼요.</p><button class="btn" id="quickPrep" type="button">빠른 준비로 맞추기</button><p class="small" id="quickMsg" aria-live="polite"></p></div>
-    <p class="small warnline"><b>꼭: 준비한 이 휴대폰, 이 브라우저로 플레이하세요(보통은 호스트 휴대폰을 건넵니다).</b> 사진과 설정은 이 기기에만 저장돼요. 건네주기 전에 방해금지 모드를 켜 주세요.</p>
+    <span class="label">호스트 전용 · 플레이어가 없을 때</span>
+    <h2>하고 싶은 말을 종이에 가려 적어, 집 안의 문마다 맡겨 주세요</h2>
+    <p class="small"><b>할 일은 셋:</b> ① 퇴근길에 종이를 뽑는다 ② 전날 책상에서 편지 세 줄을 쓰고 상자를 잠근다(약 30분) ③ 당일 종이를 숨긴다(약 25분). 입력은 바로 저장되니 나눠서 해도 됩니다. 이 화면이 유일한 순서표예요(키트 표지는 요약).</p>
+    <p class="small">문패는 <b>당신이 실제로 한 일</b>만 말합니다: 종이를 적어 문마다 맡겼고, 상자를 잠갔다. 두 사람 이야기는 당신이 편지에 손으로 쓴 것만 나와요. 플레이어가 "이거 진짜야?" 하고 물으면 "응, 내가 숨겼어"라고 하면 됩니다.</p>
+    <p class="small warnline"><b>꼭: 준비한 이 휴대폰, 이 브라우저로 플레이하세요(보통은 호스트 휴대폰을 건넵니다).</b> 사진과 설정은 이 기기에만 저장돼요.</p>
 
     <div class="todoBar" id="setupTop" aria-live="polite"></div>
     <div class="chips" id="tabChips"><button type="button" class="chip" data-v="eve">전날 할 일</button><button type="button" class="chip" data-v="day">당일 할 일</button></div>
 
     <div class="panel host step" data-step="1" data-day="eve">
-      <h3>1. 날짜 하나와 하고 싶은 말 <small>· 전날 · 5분</small></h3>
-      <div class="panel"><span class="label">첫날 · 꼭 적어 주세요 (옷장 종이를 풀면 나오는 날)</span><input id="firstDate" inputmode="numeric" maxlength="4" placeholder="월·일 네 자리 (예: 0304)" autocomplete="off" aria-label="첫날 날짜"><p class="small" id="dateMsg" aria-live="polite"></p>
-        <span class="small">어떤 날인가요? 날짜와 함께 이 이름이 나와요. 친구라면 "처음 만난 날"이 좋아요.</span><div class="chips" id="kindChips"></div>
-        <input id="realDay" maxlength="80" placeholder="권장 · 그 첫날에 대한 한 줄 (예: 비빔밥 먹었지.)" autocomplete="off" aria-label="첫날 한 줄"></div>
-      <div class="panel"><span class="label">아무 일도 없는 네 시 이십 분에 같이 하고 싶은 것 · 선택</span><div class="chips" id="teaChips"></div>
-        <input id="hn_window" maxlength="60" placeholder="직접 적기 (예: 이 시간엔, 옥상에서 커피 마시자.)" autocomplete="off" aria-label="네 시 이십 분에 같이 하고 싶은 것"><p class="small">고르면 창가 종이를 푼 뒤와 엔딩에 그대로 나와요.</p></div>
-      <span class="small"><b>한 줄만 적는다면 여기.</b> 엔딩에서 문패가 "종이가 한 장 더 있네요. 이건 접지도, 가리지도 않았어요" 하고 보여 줍니다. 비워 두면 건너뛰어요.</span>
-      <textarea id="hostMsg" rows="3" maxlength="200" placeholder="남길 말 (예: 오늘 재밌었으면 됐어.)" aria-label="남길 말"></textarea>
-      <div class="row"><span class="small" id="msgCount">0/200</span><button class="btn ghost small" id="msgPreview" type="button">엔딩 글 미리 보기</button></div>
-      <div class="panel" id="msgPrevBox" hidden><span class="label">엔딩에서 이렇게 보여요</span><p class="handw" id="msgPrevOut"></p></div>
-      <input id="occasion" maxlength="40" placeholder="선택 · 오늘 밤인 이유 (예: 생일, 그냥 보고 싶어서)" autocomplete="off" aria-label="오늘 밤인 이유">
-      <input id="guest" maxlength="16" placeholder="선택 · 받는 사람 이름 (엔딩 뒤 문패 카드를 비추면 보여요)" autocomplete="off" aria-label="받는 사람 이름">
-      <span class="small">자정까지 남은 시간 · 방탈출이 처음이면 90분을 권해요</span>
-      <div class="chips" id="limitChips"></div>
-      <details><summary class="small">선택 · 옷장·잠자리에도 한 줄 더 적기 (그 종이를 풀면 "그 사람이 한 줄을 더 적어 뒀대요"로 나와요)</summary>
-      <input id="hn_closet" maxlength="60" placeholder="옷장 뒤 (예: 그날 뭐 입었는지 기억나?)" autocomplete="off" aria-label="옷장 장면 뒤 한 줄">
-      <input id="hn_bed" maxlength="60" placeholder="잠자리 뒤 (예: 잠 안 오면 깨워도 돼)" autocomplete="off" aria-label="잠자리 장면 뒤 한 줄"></details>
+      <h3>1. 인쇄 키트 <small>· 퇴근길</small></h3>
+      <p class="small"><b>A4 · 흑백 · 한 면만 · 실제 크기(100%) · 일반 복사용지(80g)</b>로 표지와 8장을 뽑으세요. 두꺼운 종이나 양면 인쇄는 빛이 통하지 않아 두 문제를 풀 수 없어요. 모든 집이 같은 파일이고, 이름은 찍히지 않아요.</p>
+      <details><summary class="small">집에 프린터가 없다면</summary><p class="small">PDF를 내게 보내 두고, 가까운 무인 출력점이나 PC방에서 뽑으세요. 인쇄 창에서 "용지에 맞춤"과 "양면"을 끄고 "실제 크기(100%)"를 고르세요. 나오면 표지의 막대를 신용카드 긴 변에 대 보고 가져오세요.</p></details>
+      <div class="row"><a class="btn ghost small" target="_blank" rel="noopener" href="https://wndud5148.github.io/moonpae-test-room/kit.pdf">PDF 받기</a><button class="btn ghost small" id="kitSend" type="button">출력할 곳으로 보내기</button><a class="btn ghost small" id="kitLink" target="_blank" rel="noopener" href="https://wndud5148.github.io/moonpae-test-room/kit.html">화면으로 보기</a></div><p class="small" id="kitMsg" aria-live="polite"></p>
+      <p class="small"><b>1분 시험(꼭):</b> ① ◆ 장을 무늬끼리 마주 보게 접어 불빛에 대 보세요. ② ✦ · ▲ · ✿ 세 장을 글씨가 보이게 그대로 포개 불빛에 대 보세요. 글자와 숫자 세 개가 흐리게라도 보이면 됩니다. ◆는 다시 평평하게 펴 두세요.</p>
+      <label class="check"><input type="checkbox" id="kitOK"><span> 표지에 "v2.0"이라고 적혀 있고, 두 가지 시험이 됐어요</span></label>
     </div>
 
     <div class="panel host step" data-step="2" data-day="eve">
-      <h3>2. 인쇄 키트 <small>· 전날 · 5분</small></h3>
-      <p class="small">A4 7장(표지 별도)을 <b>실제 크기(100%)</b>로 인쇄하세요. 표지의 막대가 정확히 10cm인지 확인하세요. 모든 집이 같은 파일이고, 이름이나 날짜는 찍히지 않아요. <b>숨길 곳·접기·오리기는 표지의 표</b>에 있어요.</p>
-      <details><summary class="small">집에 프린터가 없다면</summary><p class="small">PDF를 내게 보내 두고, 가까운 무인 출력점이나 PC방에서 A4 흑백 단면으로 뽑으세요. 인쇄 창에서 "용지에 맞춤"을 끄고 "실제 크기(100%)"를 고르세요. 나오면 표지의 막대를 신용카드 긴 변에 대 보고 가져오세요.</p></details>
-      <p class="small"><b>◆ 1분 시험:</b> ◆ 장을 무늬끼리 마주 보게 접어 불빛에 대 보세요. 글자가 흐리게라도 떠오르면 통과, 안 보이면 배율(100%)과 프린터를 확인하세요. 다시 평평하게 펴 두세요.</p>
-      <p class="small"><b>가위질 (약 5분):</b> ✦ 장의 띠와 연습 띠, ✕ 장의 문패 카드와 작은 쪽지, 표지의 호스트 말 카드. 각 장 맨 아래 기호 표시는 선택. <b>접지 않는 장:</b> ☾(QR이 있어요), ◆(말지도 말고 평평하게), ✦ 띠. ●·▲·✿는 반 접어도 돼요. ✕ 장의 문패 카드는 오려서 QR이 접히지 않게 세로로 말아 파우치에 넣으세요.</p>
-      <div class="row"><a class="btn ghost small" target="_blank" rel="noopener" href="https://wndud5148.github.io/moonpae-test-room/kit.pdf">PDF 받기</a><button class="btn ghost small" id="kitSend" type="button">출력할 곳으로 보내기</button><a class="btn ghost small" id="kitLink" target="_blank" rel="noopener" href="https://wndud5148.github.io/moonpae-test-room/kit.html">화면으로 보기</a></div><p class="small" id="kitMsg" aria-live="polite"></p>
-      <label class="check"><input type="checkbox" id="kitOK"><span> 표지에 "v1.9.1"이라고 적혀 있어요 (예전 키트는 답이 달라요)</span></label>
+      <h3>2. 편지 세 줄과 이름 <small>· 15분</small></h3>
+      <p class="small">✉ 장의 문장 셋을 손으로 이어 써 주세요. 플레이어가 하루 종일 찾은 말이, 상자 속 <b>당신 편지의 첫마디</b>가 됩니다. 앞의 빈 네모는 비워 두세요. <b>한 줄에 열 글자면 충분하고, 아래 예시를 그대로 베껴도 돼요.</b></p>
+      <div class="chips" id="relChips"></div>
+      <div id="letterEx"></div>
+      <p class="small warnline">이 가운데 한 줄은 플레이어가 소리 내어 읽게 됩니다. 소리 내어 읽어도 괜찮은 말로 써 주세요.</p>
+      <p class="small">그리고 <b>☾ ◆ ▲ ✦ ✿ 다섯 장과 편지 첫 줄에 받는 사람 이름</b>을 적으세요(여럿이면 "둘에게"처럼). <b>● 장만 이름 칸을 비워 두세요.</b> 받는 이가 따로 있어요.</p>
+      <label class="check"><input type="checkbox" id="letterOK"><span> 편지와 이름을 다 썼어요 (● 장은 비웠어요)</span></label>
     </div>
 
     <div class="panel host step" data-step="3" data-day="eve">
-      <h3>3. 욕실 거울 · 1분 시험 <small>· 전날 · 2분</small></h3>
-      <p class="small">거울 구석에 비누로 짧은 선 하나를 긋고, 마른 휴지로 문지른 뒤 더운물을 틀어 김을 서리게 해 보세요. 선이 보이면 "비누 거울로", 안 보이거나(김서림 방지 거울) 시간을 아끼고 싶으면 "앱 그림으로"를 고르세요. 앱 그림이면 당일의 거울 그리기가 빠지고, 플레이어는 화면 속 거울에 김을 서리게 해요.</p>
-      <div class="chips" id="mirrorChips"></div>
-    </div>
-
-    <div class="panel host step" data-step="4" data-day="eve">
-      <h3>4. 마지막 상자 ✕ <small>· 전날 · 2분</small></h3>
+      <h3>3. 마지막 상자 ✕ <small>· 5분</small></h3>
       <div class="chips" id="lockChips"></div>
       <p class="small" id="lockInfo"></p>
       <div class="row" id="codeRow"><button class="btn ghost small" id="showCode" type="button">자물쇠 번호 보기 / 숨기기</button><span class="secret-s" id="codeOut" aria-live="polite"></span></div>
-      <span class="small"><b>상자를 둘 자리를 꼭 고르세요.</b> 창문·옷장·이불이 저마다 "상자는 못 받았대요"라고 말하고, 플레이어는 그 말을 겹쳐 <b>앉는 자리</b>를 찾아냅니다.</span><div class="chips" id="boxChips"></div>
-      <p class="small">쿠션 뒤, 의자 밑, 방석 아래처럼 앉는 자리에 눈에 띄지 않게 두세요. 침대·서랍·선반은 문들의 말과 어긋나서 안 돼요. 침대를 의자로 쓰는 원룸이면 바닥에 방석을 하나 두고 그 아래에 놓으세요. 번호는 잠자리의 노래로만 알 수 있습니다.</p>
-      <p class="small"><b>선택:</b> ✕ 장의 작은 쪽지에 펜으로 한 줄 적어 함께 넣으세요(예: "여기까지 온 거 다 봤어. 고생했어."). 상자를 연 사람이 받는 첫 손글씨예요.</p>
-      <label class="check"><input type="checkbox" id="boxNote"><span> 쪽지를 적어 넣었어요 (문패가 먼저 읽으라고 말하고 기다려 줘요)</span></label>
+      <span class="small"><b>상자를 둘 자리를 꼭 고르세요.</b> 세 종이를 포개면 "앉은 사람과 그 아래 ✕"가 나타납니다.</span><div class="chips" id="boxChips"></div>
+      <p class="small">쿠션 뒤, 의자 밑, 방석 아래처럼 앉는 자리에 눈에 띄지 않게 두세요. 침대를 의자로 쓰는 원룸이면 바닥에 방석을 하나 두고 그 아래에 놓으세요.</p>
     </div>
 
-    <div class="panel host step" data-step="5" data-day="eve day">
-      <h3>5. 숨길 자리 <small>· 전날 자리 정하기 10분 · 당일 봉투 놓고 체크 15~25분</small></h3>
-      <p class="small">방(구역)은 정해져 있고, 그 안의 <b>정확한 자리는 마음대로</b> 고르세요. 전날 자리를 한 줄로 적어 두고, 당일엔 봉투를 놓은 뒤 "숨겼어요"만 체크하면 됩니다. <b>사진은 선택</b>이에요(찍어 두면 못 찾을 때 문패가 흐릿한 조각부터 보여 줍니다). 원룸이라면 서랍·책 사이·상자 안처럼 "닫힌 곳"을 쓰세요.</p>
-      <div class="row"><button class="btn ghost small" id="quickFill" type="button">빈 자리를 추천 자리로 채우기</button></div>
+    <div class="panel host step" data-step="4" data-day="eve day">
+      <h3>4. 숨길 자리 <small>· 전날 훑어보기 · 당일 놓고 체크 20분</small></h3>
+      <p class="small">방(구역)은 정해져 있고, 추천 자리를 미리 적어 뒀어요. 마음대로 바꿔도 됩니다. 당일엔 종이를 놓은 뒤 "숨겼어요"만 체크하세요. <b>사진은 선택</b>이에요(못 찾을 때 문패가 흐릿한 조각부터 보여 줍니다). <b>✦는 띠와 남은 종이를 꼭 함께</b> 두세요. 접는 법은 표지의 표에 있어요.</p>
       <div id="hideList" class="hides"></div>
     </div>
 
-    <div class="panel host step" data-step="6" data-day="day">
-      <h3>6. 문패의 눈 시험 <small>· 당일 · 1분</small></h3>
+    <div class="panel host step" data-step="5" data-day="day">
+      <h3>5. 문패의 눈 시험 <small>· 1분</small></h3>
       <p class="small">플레이할 이 휴대폰으로 카메라 권한을 미리 받아 둡니다. 플레이어가 첫 퍼즐에서 권한 창에 막히지 않아요.</p>
       <div class="row"><button class="btn ghost small" id="camTest" type="button">카메라 권한 받기</button></div>
       <p class="small" id="camMsg" aria-live="polite"></p>
     </div>
 
+    <div class="panel host step" data-step="6" data-day="day">
+      <h3>6. 고를 것 <small>· 그대로 둬도 돼요</small></h3>
+      <span class="small">자정까지 남은 시간</span><div class="chips" id="limitChips"></div>
+      <span class="small">욕실 거울 — 화면 속 거울이면 욕실에 할 일이 없어요. 진짜 거울은 비누로 그려야 하고(5분), 김서림 방지 거울이면 안 됩니다.</span><div class="chips" id="mirrorChips"></div>
+      <span class="small">선물 — 숨겨 두면 편지를 읽은 뒤 문패가 자리를 알려 줍니다. 4번 목록 맨 아래에 자리를 적어 주세요.</span><div class="chips" id="giftChips"></div>
+      <span class="small">마지막에 당신은 어디에 있을까요? 현관이 상자 자리에서 훤히 보이거나 "자막만"으로 할 거라면 옆에 있기를 권해요.</span><div class="chips" id="hostChips"></div>
+    </div>
+
     <div class="panel host step" data-step="7" data-day="day">
-      <h3>7. 욕실 거울 그림 <small>· 당일 · 5분</small></h3>
+      <h3>7. 욕실 거울 그림 <small>· 5분</small></h3>
       <div class="mirror-guide">
         <div id="patternBox"></div>
-        <p class="small">플레이 <b>당일</b>에 그리세요(함께 사는 집이면 전날 그린 그림을 플레이어가 아침에 먼저 볼 수 있어요). 비누를 마른 손가락에 아주 조금 묻혀 이 모양을 <b>크게(약 20cm)</b> 그리고, <b>시작점에 작은 동그라미</b>를 함께 그립니다. 나머지 점은 그리지 않습니다. 마른 휴지로 살살 문질러 거의 안 보이게 합니다. ● 종이는 그린 다음에 숨기세요(젖지 않게).</p>
+        <p class="small">비누를 마른 손가락에 아주 조금 묻혀 이 모양을 <b>크게(약 20cm)</b> 그리고, <b>시작점에 작은 동그라미</b>를 함께 그립니다. 나머지 점은 그리지 않습니다. 마른 휴지로 살살 문질러 거의 안 보이게 한 뒤, 더운물로 김을 서리게 해 선이 보이는지 확인하세요. ● 종이는 그린 다음에 숨기세요(젖지 않게).</p>
       </div>
     </div>
 
     <div class="panel host step" data-step="8" data-day="day">
-      <h3>8. 선물과 엔딩 <small>· 당일 · 5분 · 모두 선택</small></h3>
-      <span class="small"><b>선물</b> — 숨겨 두면 상자를 연 뒤, 자정 전에 문패가 자리를 알려 줍니다. 직접 건넬 거라면 문패는 선물 이야기를 하지 않아요.</span>
-      <div class="chips" id="giftChips"></div>
-      <p class="small" id="giftTip">숨겼다면 5번 목록 맨 아래 "선물" 칸에 자리를 적어 주세요.</p>
-      <span class="small"><b>손편지</b> — 엔딩에서 문패가 "그건 제가 아니라, 당신이 읽어야 해요"라고 말하면 건네세요.</span>
-      <div class="chips" id="letterChips"></div>
-      <span class="small"><b>마지막에 당신은 어디에 있을까요?</b><br>· <b>옆에 있을게요</b>(추천 · 같이 사는 집, 원룸): 마지막에 이름 카드를 함께 현관 안쪽에 붙이고 끝납니다.<br>· <b>문으로 들어올게요</b>: 상자를 연 뒤, 플레이어가 앉은 채로 1분 30초를 기다립니다. 그때 휴대폰 없이 조용히 나가세요. 문패는 그다음에 플레이어를 현관으로 부릅니다. 이름 카드를 붙이고 나면 '반짝반짝 작은 별'이 문이 열릴 때까지 9초마다(최대 8번) 울려요. <b>노래가 들리면 문을 여세요.</b> 현관이 상자 자리에서 훤히 보이거나 "자막만"으로 할 거라면 옆에 있기를 권해요. 앱은 도어락 소리를 흉내 내지 않습니다.</span>
-      <div class="chips" id="hostChips"></div>
-      <p class="small"><b>펜과 투명 테이프</b>는 옆에 있을 거면 갖고 있다가 건네고, 나가 있을 거면 신발장 위에 꺼내 두세요.</p>
+      <h3>8. 당신이 할 일 <small>· 2분</small></h3>
+      <p class="small">플레이 중에는 곁에서 지켜보다가, 부르면 호스트 말 카드의 한 줄만 건네세요. 그리고 <b>끝에 한 번, 당신 차례</b>가 있어요.</p>
+      <p class="small" id="hostJob"></p>
+      <p class="secret-s center">4 4 3 3 2 2 1</p>
+      <div class="piano" id="prPiano"></div><p class="small center" id="prMsg" aria-live="polite"></p>
+      <p class="small">한 번 쳐 보세요. 틀려도 소리만 나고 아무 일도 없어요. 펜과 투명 테이프는 현관 가까이에 꺼내 두세요. 현관 불이 저절로 꺼지는 집이면, 현관에서 가장 가까운 방 불을 켜 두세요.</p>
     </div>
-    <div class="panel" id="eveEnd" hidden><p class="small"><b>전날 준비는 끝났어요.</b> 여기서 닫아도 돼요. 내일 이 휴대폰에서 "이어서 하기"를 누르면 봉투 놓기부터 이어집니다.</p><button class="btn ghost small" id="toDay" type="button">당일 할 일 보기</button></div>
+    <div class="panel" id="eveEnd" hidden><p class="small"><b>전날 준비는 끝났어요.</b> 여기서 닫아도 돼요. 내일 이 휴대폰에서 "이어서 하기"를 누르면 종이 놓기부터 이어집니다.</p><button class="btn ghost small" id="toDay" type="button">당일 할 일 보기</button></div>
     <p class="small" id="setupNeed"></p>
     <button class="btn" id="setupDone" type="button" disabled>준비 완료</button>
   </section>
@@ -404,7 +405,7 @@ details summary{cursor:pointer;padding:8px 0}details input{margin-top:6px}#boxPi
     <div class="mask" aria-hidden="true"></div>
     <h2>이제 휴대폰을 플레이어에게 건네주세요</h2>
     <p class="muted">소리를 켜 주세요. 아이폰은 옆면 무음 스위치도 꺼야 문패의 목소리가 들립니다. 이 화면부터는 플레이어가 누릅니다.</p>
-    <p class="small warnline">시작 전에: 펜과 투명 테이프 준비 · 배터리 50% 이상(아니면 충전기 곁에서) · 방해금지 모드 켜기 · 현관 불 켜 두기(센서등이면 거실 불도) · 자동 잠금은 "안 함"으로(엔딩 신호가 끊기지 않게) · <span id="volNote"></span> 90분 동안 화면과 카메라를 씁니다.<br>전화나 택배가 오면 위쪽 <b>쉬기</b>를 누르세요. 쉰 시간은 자정에서 빠지지 않아요.</p>
+    <p class="small warnline">시작 전에: 펜과 투명 테이프 준비 · 배터리 50% 이상(아니면 충전기 곁에서) · 방해금지 모드 켜기 · 자동 잠금은 "안 함"으로(엔딩 신호가 끊기지 않게) · <span id="volNote"></span> 90분 동안 화면과 카메라를 씁니다.<br>전화나 택배가 오면 위쪽 <b>쉬기</b>를 누르세요. 쉰 시간은 자정에서 빠지지 않아요.</p>
     <div class="panel"><span class="label">여럿이라면 역할을 나눠요</span><p class="small"><b>문패의 눈</b> — 휴대폰을 든 사람. 화면을 읽어 주고 카메라로 비춰요.<br><b>문패의 손</b> — 나머지. 쪽지를 읽고, 종이를 접고, 빛에 대고, 집 안을 찾아요.<br>장면마다 휴대폰을 바꿔 들어도 좋아요. <b>혼자라면</b> 눈과 손을 번갈아 하면 돼요(휴대폰을 잠시 내려놓고 종이를 다뤄도 괜찮아요).</p></div>
     <p class="loading" id="loadMsg">목소리 불러오는 중…</p>
     <button class="btn" id="startPlay" type="button" disabled>시작</button>
@@ -416,6 +417,16 @@ details summary{cursor:pointer;padding:8px 0}details input{margin-top:6px}#boxPi
     <div class="mask" id="mask1" aria-hidden="true"></div>
     <div class="caption" id="cap1" aria-live="polite"></div>
     <button class="btn" id="openNext" type="button" hidden>현관으로 가기</button>
+  </section>
+
+  <!-- 이름 -->
+  <section class="screen" id="s-name" hidden>
+    <div class="mask" id="maskName" aria-hidden="true"></div>
+    <div class="caption" id="capName" aria-live="polite"></div>
+    <div id="nameBox" hidden><canvas id="nameCan" class="nameCan" width="600" height="220" aria-label="손가락으로 이름을 쓰는 칸"></canvas>
+      <p class="small center">손가락으로 써 주세요. 여럿이면 같이 적어도 돼요.</p>
+      <div class="row"><button class="btn ghost small" id="nameClear" type="button">다시 쓰기</button><button class="btn ghost small" id="nameSkip" type="button">그냥 갈게요</button></div>
+      <button class="btn" id="nameOK" type="button" disabled>걸어 주세요</button></div>
   </section>
 
   <!-- 종이를 푼 뒤 (공용) -->
@@ -430,8 +441,10 @@ details summary{cursor:pointer;padding:8px 0}details input{margin-top:6px}#boxPi
   <section class="screen" id="s-door" hidden>
     <span class="rec">종이 1 · 현관</span>
     <h2 tabindex="-1">문패가 있는 곳</h2>
-    <button class="btn ghost eyeBtn" type="button">▣ 문패의 눈</button>
-    <div class="lockbox">
+    <p class="riddle p-find">"첫 장은, 제가 있는 현관에 있어요."</p>
+    <button class="btn p-find gotBtn" data-rec="door" type="button">종이를 찾았어요</button>
+    <button class="btn ghost eyeBtn p-solve" type="button">▣ 문패의 눈</button>
+    <div class="lockbox p-solve">
       <span class="label">종이에 눌린 네 자리</span>
       <div class="kpdisp" id="kpDisp">_ _ _ _</div>
       <div class="kp" id="kp"></div>
@@ -444,9 +457,11 @@ details summary{cursor:pointer;padding:8px 0}details input{margin-top:6px}#boxPi
   <section class="screen" id="s-fridge" hidden>
     <span class="rec">종이 2</span>
     <h2 tabindex="-1">한여름에도 겨울을 품고 있는 문</h2>
-    <p class="riddle">"열면 그 안에만 아침이 오고, 닫으면 다시 밤이 되죠."</p>
-    <button class="btn ghost" id="replayFridge" type="button">▶ 수수께끼 다시 듣기</button>
-    <div class="lockbox">
+    <p class="p-find riddle">"열면 그 안에만 아침이 오고, 닫으면 다시 밤이 되죠."</p>
+    <button class="p-find btn ghost" id="replayFridge" type="button">▶ 수수께끼 다시 듣기</button>
+    <button class="btn p-find gotBtn" data-rec="fridge" type="button">종이를 찾았어요</button>
+    <button class="btn ghost small lampBtn p-solve" type="button">▢ 등불 켜기</button>
+    <div class="lockbox p-solve">
       <span class="label">종이에 적힌 말</span>
       <div class="row"><input id="fridgeA" placeholder="떠오른 말" autocomplete="off" aria-label="떠오른 말"><button class="btn small" id="fridgeGo" type="button">확인</button></div>
       <p class="small center" id="fridgeMsg" aria-live="polite"></p>
@@ -458,14 +473,15 @@ details summary{cursor:pointer;padding:8px 0}details input{margin-top:6px}#boxPi
   <section class="screen" id="s-bath" hidden>
     <span class="rec">종이 3</span>
     <h2 tabindex="-1">혼잣말이 두 번 들리는 문</h2>
-    <p class="riddle" id="bathRiddle"></p>
-    <button class="btn ghost" id="replayBath" type="button">▶ 수수께끼 다시 듣기</button>
-    <div class="lockbox">
+    <p class="p-find riddle" id="bathRiddle"></p>
+    <button class="p-find btn ghost" id="replayBath" type="button">▶ 수수께끼 다시 듣기</button>
+    <button class="btn p-find gotBtn" data-rec="bath" type="button">종이를 찾았어요</button>
+    <div class="lockbox p-solve">
       <span class="label">종이에 적힌 말</span>
       <div class="row"><input id="bathA" placeholder="떠오른 말" autocomplete="off" aria-label="떠오른 말"><button class="btn small" id="bathGo" type="button">확인</button></div>
       <p class="small center" id="bathMsg" aria-live="polite"></p>
     </div>
-    <div class="panel" id="bathMirror" hidden><p class="small">이 집 거울은 그림이 잘 안 남아요. 그래서 거울을 여기 옮겨 뒀어요.</p><div class="mir" id="mir"><div class="pat"></div></div><div class="row"><button class="btn ghost small" id="mirCold" type="button">찬물 틀기</button><button class="btn ghost small" id="mirHot" type="button">더운물 틀기</button><button class="btn ghost small" id="mirDark" type="button">불 끄기</button></div><p class="small center" id="mirMsg" aria-live="polite"></p></div>
+    <div class="panel" id="bathMirror" hidden><p class="small">이 집 거울은, 여기로 옮겨 뒀어요.</p><div class="mir" id="mir"><div class="pat"></div></div><div class="row"><button class="btn ghost small" id="mirCold" type="button">찬물 틀기</button><button class="btn ghost small" id="mirHot" type="button">더운물 틀기</button><button class="btn ghost small" id="mirDark" type="button">불 끄기</button></div><p class="small center" id="mirMsg" aria-live="polite"></p></div>
     <button class="btn ghost small" id="bathNoMirror" type="button" hidden>거울에 아무것도 안 보여요</button>
     <div class="panel" id="bathPat" hidden><span class="label">이 집 거울</span><p class="small">거울에 있던 선이에요.</p><div class="pat center"></div></div>
     <div class="hintrow" data-rec="bath"></div>
@@ -473,17 +489,16 @@ details summary{cursor:pointer;padding:8px 0}details input{margin-top:6px}#boxPi
 
   <!-- 남은 세 장면 -->
   <section class="screen" id="s-hub" hidden>
-    <span class="rec">남은 종이 세 장</span>
+    <span class="rec">종이 세 장</span>
     <h2 tabindex="-1">세 개의 문</h2>
     <div class="caption" id="capHub" aria-live="polite"></div>
-    <p class="muted" id="hubNote" hidden>어느 것부터 찾아도 됩니다. 둘 이상이면 나눠서 찾아 보세요.</p>
+    <p class="muted" id="hubNote" hidden>어느 것부터 찾아도 됩니다. 둘 이상이면 나눠서 찾아 보세요. 찾은 종이는 끝까지 들고 다녀 주세요.</p>
     <div class="branches" id="branches"></div>
   </section>
 
   <section class="screen" id="s-closet" hidden>
     <span class="rec">종이 · 어깨만 걸린 문</span>
     <h2 tabindex="-1">사람은 없는데 어깨만 줄지어</h2>
-    <button class="btn ghost" id="replayCloset" type="button">▶ 문패의 말 다시 듣기</button>
     <div class="lockbox"><span class="label">종이에 남은 말</span><div class="row"><input id="clA" placeholder="떠오른 말" autocomplete="off" aria-label="떠오른 말"><button class="btn small" id="clGo" type="button">확인</button></div><p class="small center" id="clMsg" aria-live="polite"></p></div>
     <div class="hintrow" data-rec="closet"></div>
     <button class="btn ghost back" type="button">세 개의 문으로 돌아가기</button>
@@ -492,7 +507,6 @@ details summary{cursor:pointer;padding:8px 0}details input{margin-top:6px}#boxPi
   <section class="screen" id="s-window" hidden>
     <span class="rec">종이 · 햇살이 먼저 드나드는 문</span>
     <h2 tabindex="-1">아무도 드나들지 않는 문</h2>
-    <button class="btn ghost" id="replayWindow" type="button">▶ 문패의 말 다시 듣기</button>
     <div class="lockbox"><span class="label">종이에 적힌 세 자리</span><div class="dials" id="wnDials"></div><button class="btn" id="wnGo" type="button">열기</button><p class="small center" id="wnMsg" aria-live="polite"></p></div>
     <div class="hintrow" data-rec="window"></div>
     <button class="btn ghost back" type="button">세 개의 문으로 돌아가기</button>
@@ -501,7 +515,6 @@ details summary{cursor:pointer;padding:8px 0}details input{margin-top:6px}#boxPi
   <section class="screen" id="s-bed" hidden>
     <span class="rec">종이 · 문고리 없는 문</span>
     <h2 tabindex="-1">매일 밤 덮어 닫는 곳</h2>
-    <button class="btn ghost" id="replayBed" type="button">▶ 문패의 말 다시 듣기</button>
     <div class="lockbox"><span class="label">건반</span>
       <div class="pdisp" id="pianoDisp">· · · · · · ·</div>
       <div class="piano" id="piano"></div>
@@ -515,18 +528,18 @@ details summary{cursor:pointer;padding:8px 0}details input{margin-top:6px}#boxPi
     <span class="rec">상자 ✕</span>
     <h2 tabindex="-1">문들이 안 맡은 것</h2>
     <div class="caption" id="capMeta" aria-live="polite"></div>
-    <div class="lockbox" id="boxFind"><span class="label">세 문이 한 말</span><div id="memList" class="memlist"></div><button class="btn" id="boxFoundBtn" type="button">상자를 찾았어요</button></div>
-    <div class="lockbox" id="metaApp" hidden><span class="label">상자 ✕의 번호</span><p class="lyric" aria-label="반짝반짝 빈칸 세 개">반짝반짝 <b>□ □ □</b></p>
-      <button class="btn ghost small" id="boxPianoBtn" type="button">건반 열기</button><div class="piano" id="boxPiano" hidden></div>
-      <p class="small" id="mtLead"></p><div class="dials" id="mtDials"></div><button class="btn" id="mtGo" type="button">문패에게 알려 주기</button><p class="small center" id="mtMsg" aria-live="polite"></p><button class="btn" id="pouchOpened" type="button" hidden>상자를 열었어요</button><button class="btn ghost small" id="lockStuck" type="button" hidden>번호가 맞는지 문패에게 물어보기</button></div>
+    <div class="lockbox" id="boxSolve"><span class="label">세 문이 나눠 든 것</span>
+      <button class="btn ghost small lampBtn" type="button">▢ 등불 켜기</button>
+      <div class="dials" id="mtDials"></div><button class="btn" id="mtGo" type="button">문패에게 알려 주기</button><p class="small center" id="mtMsg" aria-live="polite"></p><button class="btn ghost small" id="pouchEarly" type="button">벌써 상자를 열었어요</button></div>
+    <div class="lockbox" id="boxFind" hidden><span class="label">이 집에서는</span><p class="riddle" id="boxSeat"></p><p class="small" id="mtLead"></p><button class="btn" id="pouchOpened" type="button">상자를 열었어요</button></div>
     <div class="hintrow" data-rec="meta"></div>
   </section>
 
-  <!-- 문패 카드 -->
+  <!-- 상자 속: 편지와 문패 카드 -->
   <section class="screen" id="s-plate" hidden>
     <div class="mask" id="maskPlate" aria-hidden="true"></div>
     <div class="caption" id="capPlate" aria-live="polite"></div>
-    <button class="btn ghost eyeBtn" id="plateEye" type="button" hidden>▣ 문패의 눈</button>
+    <div class="panel center" id="letterWords" hidden><span class="label">오늘 찾은 말</span><p class="handw">우리 집 · 네 시 이십 분 · 첫 단추</p></div>
     <div id="giftBox" class="panel" hidden>
       <span class="label">문패가 전해 들은 자리</span>
       <canvas id="giftCan" width="640" height="480" style="width:100%;border-radius:6px;background:#000"></canvas>
@@ -539,20 +552,18 @@ details summary{cursor:pointer;padding:8px 0}details input{margin-top:6px}#boxPi
       <button class="btn" id="giftBack" type="button">문패에게 돌아가기</button>
     </div>
     <button class="btn" id="plateGo" type="button" hidden>계속</button>
-    <div class="hintrow" data-rec="plate"></div>
+    <div id="plateHint" hidden><div class="hintrow" data-rec="plate"></div></div>
   </section>
 
   <!-- 엔딩 -->
   <section class="screen" id="s-end" hidden>
     <div class="mask" id="maskEnd" aria-hidden="true"></div>
     <div class="caption" id="capEnd" aria-live="polite"></div>
+    <div class="endPlate" id="endPlate" hidden></div>
     <div class="panel" id="endGive" hidden><div class="piano" id="egPiano"></div><div class="pdisp" id="egDisp" aria-live="polite"></div><p class="small center" id="egHint" aria-live="polite" hidden></p><button class="btn ghost small" id="egHintBtn" type="button">힌트</button></div>
     <div class="papers" id="endCards" hidden></div>
-    <div class="panel" id="notesBox" hidden></div>
-    <div class="center" id="endLast" hidden><p>오늘 밤은 여기까지예요. 휴대폰은 내려놓아도 괜찮아요.</p><p class="small">오늘 찾은 종이와 문패 카드는 당신 거예요.</p><button class="btn ghost small" id="endMore" type="button">오늘 기록 보기</button></div>
-    <button class="btn ghost eyeBtn" id="endEye" type="button">▣ 이름을 적은 문패 카드 비춰 보기</button>
-    <p class="small center" id="stats"></p>
-    <button class="btn" id="toSurvey" type="button" hidden>소감 남기기 (1분)</button>
+    <div class="center" id="endLast" hidden><p>오늘 다녀온 문</p><p class="handw">현관 · 냉장고 · 욕실<br>창가 · 옷장 · 잠자리</p><p>휴대폰은 이제 내려놓아도 괜찮아요.</p><p class="small">편지와 문패 카드는 당신 거예요. 다음에는, 당신이 숨길 차례예요.</p></div>
+    <button class="btn ghost small" id="toSurvey" type="button" hidden>소감 남기기 (1분)</button>
   </section>
 
   <!-- 설문 -->
@@ -567,7 +578,7 @@ details summary{cursor:pointer;padding:8px 0}details input{margin-top:6px}#boxPi
     <div class="panel"><h3>문패의 눈(카메라)</h3><div class="chips" id="sEye"></div></div>
     <div class="panel"><h3>방탈출 카페와 비교하면</h3><div class="chips" id="sCmp"></div></div>
     <div class="panel"><h3>이 정도면 얼마까지 내겠어요? (키트 포함)</h3><div class="chips" id="sPrice"></div></div>
-    <div class="panel"><h3>친구에게 추천할 정도 <span id="npsV">5</span>/10</h3><input type="range" id="nps" min="0" max="10" value="5" aria-label="추천 점수"></div>
+    <div class="panel"><h3>친구에게 추천할 정도 (0~10)</h3><div class="chips" id="sNps"></div></div>
     <div class="panel"><h3>하고 싶은 말</h3><textarea id="memo" placeholder="막힌 곳, 억지스러웠던 곳, 좋았던 곳" aria-label="하고 싶은 말"></textarea></div>
     <button class="btn" id="saveBtn" type="button">저장</button>
     <div class="small" id="saveMsg"></div>
@@ -591,54 +602,52 @@ details summary{cursor:pointer;padding:8px 0}details input{margin-top:6px}#boxPi
   <button class="btn" id="restGo" type="button">다시 시작</button>
 </div>
 
+<!-- 등불 -->
+<div class="lampbox" id="lampBox" role="dialog" aria-modal="true" aria-label="등불" hidden>
+  <p>화면을 가장 밝게, 방 불은 어둡게</p>
+  <button id="lampClose" type="button">길게 눌러 끄기</button>
+</div>
+
 <script>
-const T={"o1": "…들리세요? 다행이다. 저는 이 집 현관의 문패예요.", "o2": "저는 여기 걸려서, 문들이 하는 이야기를 전해 들어요. 열리고 닫힐 때마다, 이웃처럼요.", "o3": "그런데 오늘 자정이면, 여기 걸린 지 꼭 일 년이에요. 문패는 그때 다 잊어요. 누가 기억했다가 다시 들려주는 것만, 남고요.", "o3b": "그래서 급해요. 그 사람이, 당신한테 주고 싶은 게 몇 가지 있대요. 그냥 건네기는 쑥스러워서, 종이에 가려 적어 문마다 하나씩 맡겨 뒀대요.", "oo": "하필 오늘 밤인 이유도, 어딘가 적어 뒀대요.", "o4": "오늘은 이 휴대폰을 빌려서 보고, 말해요. 그래서 목소리가 좀 거칠죠.", "o5": "어디 있는지는 제가 문들한테 들었어요. 그런데 저는 현관을 못 떠나요. 제가 잊기 전에, 당신이 읽어 주세요. 첫 장은, 제가 있는 현관에 있어요.", "m1a": "맞아요. 이 집 비밀번호는 아니에요. 제 눈이 쓸 만한지, 먼저 보라고 남긴 번호래요.", "m1b": "이제 다음 장이요. 문들은 자기 이름을 안 대요. 들은 대로만 옮길게요.", "m1c": "다음 종이를 맡은 문은요, 한여름에도 겨울을 품고 있어요. 열면 그 안에만 아침이 오고, 닫으면 다시 밤이 되죠.", "m2b": "우리 집. 반씩 나눠 두면 안 읽히고, 겹쳐야 '우리'가 되네요.", "m2c": "그런데 다음 문은, 좀 이상해요. 맡은 게 뭔지, 저한테는 말해 줄 수 없대요.", "e1": "그 문 안에서는, 혼잣말도 두 번 들려요. 하늘도 없는데, 비가 내리고요.", "m3a": "마지막 밤… 이건, 저한테 쓴 말이네요.", "m3b": "오늘이 제 마지막 밤이라고, 그 사람한테는 말한 적이 없거든요. …알고 있었네요.", "g1": "자정이 지나면, 우리 집이라는 말도 잊겠죠. 그때 당신이, 다시 들려줄래요?", "m3d": "당신한테 온 종이는 세 장 남았어요. 세 개의 문 뒤에 있어요. 어느 것부터 찾아도 괜찮아요.", "m3e": "그리고 상자가 하나 있대요. 그건, 문들이 안 맡았대요.", "cw": "아무도 드나들지 않는 문이 있어요. 대신 햇살과 바람이, 그 문으로 먼저 들어오죠.", "cc": "사람은 없는데, 어깨만 줄지어 걸려 있는 문이 있어요.", "cb": "문고리는 없지만, 밤마다 가장자리를 들고 안으로 들어가서, 턱밑까지 덮어 닫는 문이 있어요.", "mwa": "네 시 이십 분. 무슨 시각이냐고, 창문도 궁금했대요. 그런데 아무 일도 없는 시각이래요. 약속도 없고, 기념일도 아닌.", "mwb": "그런 시간도 하나, 당신한테 주고 싶었대요.", "mcn": "첫 단추. 옷은 거기서부터 채우죠. 그 말에, 날을 하나 걸어 뒀대요.", "mck_meet": "그 사람이 적기로는, 처음 만난 날이래요.", "mck_date": "그 사람이 적기로는, 사귀기로 한 날이래요.", "mck_live": "그 사람이 적기로는, 같이 살기 시작한 날이래요.", "mck_wed": "그 사람이 적기로는, 결혼한 날이래요.", "mck_first": "그 사람은 그냥, 첫날이라고만 적어 뒀대요.", "mba": "잠이 안 오는 밤에 세라고, 그 사람이 이불한테 맡긴 노래래요.", "mbb": "그런데 양이 여기서 끊겼네요. 뒤는 비워 뒀나 봐요.", "hn": "여기엔, 그 사람이 한 줄을 더 적어 뒀대요.", "hn2": "여기에도, 한 줄 있대요.", "hn3": "…이것도요.", "mt1": "세 문이 다, 상자는 못 받았대요. 그럼 어디로 갔을까요.", "mt2": "번호는, 건반한테만 알려 줬대요. 반짝반짝까지는 빼고, 그다음 세 글자만요.", "mo": "작, 은, 별. 열렸네요.", "pn": "쪽지가 같이 들어 있대요. 그것부터 읽으세요. 저는, 조용히 있을게요.", "po1": "안에 든 건… 제 얼굴이에요. 제 눈으로, 저를 비춰 주세요.", "pl2": "이름 칸이, 아직 비어 있죠. 자정 전에 누가 적어 버릴까 봐, 이것만 잠가 뒀대요. 거기는, 자정이 지나면 부탁할게요.", "pl2t": "이름 칸이, 아직 비어 있죠. 누가 먼저 적어 버릴까 봐, 이것만 잠가 뒀대요. 거기는, 조금 이따 부탁할게요.", "pl3": "잊기 전에, 하나만 더요. 그 사람이 따로 숨겨 둔 게 있대요. 찾으면, 들고 돌아와 주세요.", "pl3b": "흐릿하지만, 이렇게 생긴 데래요.", "t5": "자정까지 오 분 남았어요.", "t1": "이제 일 분 남았어요.", "tout": "시계가 자정이래요. 저도 얼마 안 남았어요. 남은 종이부터 찾아요.", "wl": "잠깐만요. 천천히, 다시 볼까요?", "f1": "이제 남은 문은 하나네요. 제가 있는 현관이요. 이쪽으로 와 주세요.", "f2": "곧 자정이에요. 종이는, 당신이 들고 있어 주세요.", "f2m": "…자정이, 지났어요.", "f2n": "…일 년이, 다 찼어요.", "fx1": "…누구세요?", "fx2": "…이 노래는, 알아요.", "ra0": "더 있어요? 당신 목소리로, 들려주세요.", "r_home": "우리 집. …좋은 말이네요.", "ra_time": "네 시 이십 분이요. …그때는, 뭐 해요?", "ra_day": "…그 날이요. 네, 들고 있을게요.", "r_last1": "마지막 밤… 이건, 누구한테 쓴 거예요?", "r_last2": "…저한테 온 것도, 한 장 있었네요.", "f3": "지난 일 년은, 없어요. 그래도 오늘 밤은 있네요. 당신이 들려준 만큼이요.", "f5r": "종이가 한 장 더 있네요. 이건 접지도, 가리지도 않았어요. 천천히 읽어 주세요.", "fl": "편지도 한 통 있네요. 그건 제가 아니라, 당신이 읽어야 해요.", "fk": "부탁은 하나예요. 누가 들려줬는지도, 저는 또 잊을 거예요. 제 이름 칸에 당신 이름을 적어서, 현관 안쪽에 붙여 주세요.", "fn": "일 년 뒤에 또 잊어도, 이 이름부터 읽을게요.", "fh": "…이 종이들을 적은 사람이네요. 이번엔, 종이가 아니고요."};
-const PATTERN_SVG='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 14 96 84" style="width:150px;height:auto"><circle cx="22" cy="30" r="3" fill="#888"/><circle cx="48" cy="30" r="3" fill="#888"/><circle cx="74" cy="30" r="3" fill="#888"/><circle cx="22" cy="56" r="3" fill="#888"/><circle cx="48" cy="56" r="3" fill="#888"/><circle cx="74" cy="56" r="3" fill="#888"/><circle cx="22" cy="82" r="3" fill="#888"/><circle cx="48" cy="82" r="3" fill="#888"/><circle cx="74" cy="82" r="3" fill="#888"/><path d="M22 56 L48 30 L74 56 L48 82" fill="none" stroke="#d9a654" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="56" r="8" fill="none" stroke="#d9a654" stroke-width="3"/></svg>';
-/* ===== 자정의 문패 v1.9.1 ===== */
+const T={"o1": "…들리세요? 다행이다. 저는 이 집 현관의 문패예요.", "o2": "저는 여기 걸려서, 문들이 하는 이야기를 전해 들어요. 열리고 닫힐 때마다, 이웃처럼요.", "o3": "그런데 오늘 자정이면, 여기 걸린 지 꼭 일 년이에요. 문패는 그때 다 잊어요. 누가 기억했다가 다시 들려주는 것만, 남고요.", "o3c": "그 사람이, 당신한테 주고 싶은 말이 있대요. 그냥 건네기는 쑥스러워서, 종이에 가려 적어 문마다 하나씩 맡겨 뒀대요.", "o4": "오늘은 이 휴대폰을 빌려서 보고, 말해요. 그래서 목소리가 좀 거칠죠.", "o5b": "어디 있는지는 제가 문들한테 들었어요. 저는 현관을 못 떠나니까, 당신이 찾아 주세요. 섞이면 안 되니까, 하나씩만 말할게요. 첫 장은, 제가 있는 현관에 있어요.", "nm1": "참, 당신은 이름이 뭐예요? 여기 적어 주면, 자정까지 제가 걸어 둘게요.", "nm2": "…걸었어요. 자정까지는, 안 잊을게요.", "nm3": "괜찮아요. 그럼 손님이라고, 걸어 둘게요.", "m1a": "맞아요. 이 집 비밀번호는 아니에요. 제 눈이 쓸 만한지, 먼저 보라고 남긴 번호래요.", "m1b": "이제 다음 장이요. 문들은 자기 이름을 안 대요. 들은 대로만 옮길게요.", "m1c": "다음 종이를 맡은 문은요, 한여름에도 겨울을 품고 있어요. 열면 그 안에만 아침이 오고, 닫으면 다시 밤이 되죠.", "m2h": "우리 집. 겹치니까, 읽히네요. …말은, 여기서 끊겨 있대요.", "m2c": "그런데 다음 문은, 좀 이상해요. 맡은 게 뭔지, 저한테는 말해 줄 수 없대요.", "e1": "그 문 안에서는, 혼잣말도 두 번 들려요. 하늘도 없는데, 비가 내리고요.", "m3n": "마지막 밤… 이 장만, 이름이 없었죠. 저한테 쓴 말이네요.", "m3k": "오늘이 마지막이라고, 저는 말한 적이 없거든요. …알고 있었네요.", "h1": "하나씩만 말한 거요. 섞일까 봐가, 아니었어요. 다 찾으면, 끝나잖아요.", "h2": "…이제 안 미룰게요. 남은 종이는 세 장이에요. 한꺼번에 말할게요.", "cw": "아무도 드나들지 않는 문이 있어요. 대신 햇살과 바람이, 그 문으로 먼저 들어오죠.", "cc": "사람은 없는데, 어깨만 줄지어 걸려 있는 문이 있어요.", "cb": "문고리는 없지만, 밤마다 가장자리를 들고 안으로 들어가서, 턱밑까지 덮어 닫는 문이 있어요.", "mw4": "네 시 이십 분. 무슨 시각이냐고, 창문도 궁금했대요. 그다음 말은, 못 들었대요.", "mc4": "첫 단추. 옷은 거기서부터 채우죠. 그런데 뒤에 올 말은, 옷장도 모른대요.", "mba": "잠이 안 오는 밤에 세라고, 그 사람이 이불한테 맡긴 노래래요.", "mb4": "그런데 양이 여기서 끊겼네요. 뒤는, 그 사람이 갖고 있나 봐요.", "kp1": "종이 아래쪽 무늬는, 아직이래요. 두고 오지 말고, 들고 계세요.", "bx1": "상자가 하나 있대요. 어느 문도 안 맡았고, 어디 있는지만 세 문이 조금씩 나눠 들었대요. 한 장씩 봐서는, 아무도 몰랐대요.", "bx2": "앉은 사람이 보였죠. 상자는, 그 밑이래요.", "bx3": "번호에는 뜻이 없대요. 셋이 다 모여야만 열리게, 그것만 바랐대요.", "pn2": "편지네요. 저는, 조용히 있을게요.", "pn3": "문마다 맡긴 말이, 다 편지의 첫마디였네요.", "pl4": "제 얼굴도, 한 장 있네요. 이름 칸은… 아직 비워 두세요.", "pl3": "잊기 전에, 하나만 더요. 그 사람이 따로 숨겨 둔 게 있대요. 찾으면, 들고 돌아와 주세요.", "pl3b": "흐릿하지만, 이렇게 생긴 데래요.", "t5": "자정까지 오 분 남았어요.", "t1": "이제 일 분 남았어요.", "tout": "시계가 자정이래요. 저도 얼마 안 남았어요. 남은 종이부터 찾아요.", "wl": "잠깐만요. 천천히, 다시 볼까요?", "idl": "천천히 해요. 막히면, 힌트를 눌러 주세요.", "f1b": "이제 남은 문은 하나네요. 제가 있는 현관이요. …천천히 와 주세요.", "f2b": "곧 자정이에요. 다시 들려준 것만 남는다고, 했죠.", "f2m": "…자정이, 지났어요.", "f2n": "…일 년이, 다 찼어요.", "fx1": "…누구세요?", "fq": "…거기서, 끝이에요?", "fd1": "그럼 뒤는, 비워 둘게요.", "fx3": "…이제, 알아요. 이 노래.", "fx4": "괜찮아요. 그럼 저도, 거기까지만 알게요.", "ra1": "더 있어요? 들고 있는 편지에서, 한 줄이면 돼요. 작게 말해도, 저는 들려요.", "rb1": "…좋은 말이네요. 저한테 한 말은, 아닌 것 같지만요.", "r_last1": "마지막 밤… 이건, 누구한테 쓴 거예요?", "rl2": "…저한테요. 그게, 다예요? 글자가, 더 있는 것 같은데요.", "rl3": "또, 들려줄게. …그럼, 잊어도 괜찮겠네요.", "f3": "지난 일 년은, 없어요. 그래도 오늘 밤은 있네요. 당신이 들려준 만큼이요.", "fk2": "그런데 누가 들려줬는지는, 알고 싶어요. 제 이름 칸이, 비어 있네요.", "fh2": "…뒤를, 아는 사람이에요?", "fn2": "다음에 또 잊어도, 이 이름부터 읽을게요."};
+const OVNUM='493';const OVSVG='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 61" style="display:block;width:100%;max-width:320px;margin:8px auto;background:#fff"><path d="M1 1 L8 1 L1 8 Z" fill="#111"/><rect x="82" y="1" width="5" height="5" fill="#111"/><rect x="1" y="55" width="5" height="5" fill="#111"/><rect x="82" y="55" width="5" height="5" fill="#111"/><g stroke="#111"><line x1="35" y1="10.5" x2="35" y2="21" stroke-width="4.2"/><line x1="36" y1="24" x2="44" y2="31" stroke-width="2.4"/><line x1="29" y1="46" x2="29" y2="56" stroke-width="4.2"/><line x1="17" y1="36" x2="17" y2="46" stroke-width="4.2"/><line x1="38" y1="36" x2="50" y2="36" stroke-width="4.2"/><line x1="50" y1="36" x2="50" y2="46" stroke-width="4.2"/><line x1="71" y1="46" x2="71" y2="56" stroke-width="4.2"/><line x1="59" y1="56" x2="71" y2="56" stroke-width="4.2"/><line x1="51" y1="19" x2="51" y2="31" stroke-width="4.2"/><line x1="17" y1="46" x2="29" y2="46" stroke-width="4.2"/><line x1="50" y1="46" x2="50" y2="56" stroke-width="4.2"/><line x1="38" y1="36" x2="38" y2="46" stroke-width="4.2"/><line x1="59" y1="36" x2="71" y2="36" stroke-width="4.2"/><line x1="71" y1="36" x2="71" y2="46" stroke-width="4.2"/><line x1="33" y1="21" x2="51" y2="21" stroke-width="4.2"/><line x1="44" y1="24" x2="36" y2="31" stroke-width="2.4"/><line x1="29" y1="36" x2="29" y2="46" stroke-width="4.2"/><line x1="38" y1="56" x2="50" y2="56" stroke-width="4.2"/><line x1="38" y1="46" x2="50" y2="46" stroke-width="4.2"/><line x1="59" y1="46" x2="71" y2="46" stroke-width="4.2"/></g><circle cx="35" cy="5.6" r="3.6" fill="#111"/></svg>';const PATTERN_SVG='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 14 96 84" style="width:150px;height:auto"><circle cx="22" cy="30" r="3" fill="#888"/><circle cx="48" cy="30" r="3" fill="#888"/><circle cx="74" cy="30" r="3" fill="#888"/><circle cx="22" cy="56" r="3" fill="#888"/><circle cx="48" cy="56" r="3" fill="#888"/><circle cx="74" cy="56" r="3" fill="#888"/><circle cx="22" cy="82" r="3" fill="#888"/><circle cx="48" cy="82" r="3" fill="#888"/><circle cx="74" cy="82" r="3" fill="#888"/><path d="M22 56 L48 30 L74 56 L48 82" fill="none" stroke="#d9a654" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="56" r="8" fill="none" stroke="#d9a654" stroke-width="3"/></svg>';
+/* ===== 자정의 문패 v2.0 ===== */
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,window.__FAST?Math.min(ms,20):ms));
 const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const STEPS=['s-setup','s-hand','s-open','s-door','s-mem','s-fridge','s-bath','s-hub','s-closet','s-window','s-bed','s-meta','s-plate','s-end','s-survey'];
-const PLAY=['s-open','s-door','s-mem','s-fridge','s-bath','s-hub','s-closet','s-window','s-bed','s-meta','s-plate'];
-const KEY='mp_state_v12',OLDKEY='mp_state_v11',IMG='mp10_img_';
+const STEPS=['s-setup','s-hand','s-open','s-name','s-door','s-mem','s-fridge','s-bath','s-hub','s-closet','s-window','s-bed','s-meta','s-plate','s-end','s-survey'];
+const PLAY=['s-open','s-name','s-door','s-mem','s-fridge','s-bath','s-hub','s-closet','s-window','s-bed','s-meta','s-plate'];
+const KEY='mp_state_v13',OLDKEY='mp_state_v12',IMG='mp10_img_';
 const MEMS=['door','fridge','bath','window','closet','bed'];  // 문에 맡긴 종이 여섯 장(상자는 종이가 아니다)
 const SPOTS=['door','fridge','bath','closet','window','bed','box','gift'];
 const ANS={closet:'첫단추',window:'420',bed:'1155665'};
 const TUNE=[0,0,4,4,5,5,4];
-// 노래의 다음 소절(파파미미레레도): 양 그림은 여기서 끊겨 있고, 엔딩에서 앱 반주가 잇는다
+// 노래의 다음 소절(파파미미레레도): 양 그림은 여기서 끊겨 있고, 엔딩에서 그 사람이 이어 친다
 const TUNE2=[3,3,2,2,1,1,0];
-// 상자 번호: '반짝반짝'을 뺀 작·은·별 = 라·라·솔의 건반 번호. 날짜와 무관한 고정값(665)
-const BOXNUM=TUNE.slice(-3).map(i=>i+1).join('');
-// 첫날(MMDD)은 퍼즐 답이 아니라, 옷장 종이를 푼 사람에게 보여 주는 보상이다(v1.9.1). 준비 때 꼭 적어야 한다.
-const MDAYS=[31,29,31,30,31,30,31,31,30,31,30,31];
-const validDate=v=>/^\d{4}$/.test(v||'')&&+v.slice(0,2)>=1&&+v.slice(0,2)<=12&&+v.slice(2)>=1&&+v.slice(2)<=MDAYS[+v.slice(0,2)-1];
-const MD=v=>(+v.slice(0,2))+'월 '+(+v.slice(2))+'일';
-const firstDay=()=>validDate(S.firstDate)?MD(S.firstDate):'첫날';
-const DKIND=[['meet','처음 만난 날'],['date','사귀기로 한 날'],['live','같이 살기 시작한 날'],['wed','결혼한 날'],['first','그냥 첫날']];
-const dkLabel=()=>(DKIND.find(x=>x[0]===S.dateKind)||DKIND[4])[1];
-// 상자 자리: 세 문의 증언(여닫을 게 없다·서 있을 때 쓰는 데가 아니다·눕는 데가 아니다)이 모두 참인 '앉는 자리'만
+// 상자 번호: 창가·옷장·잠자리 종이 아래쪽 무늬를 포개면 나온다(overlay20.py가 계산, check.py Q45가 검산)
+const BOXNUM=OVNUM;
+// 상자 자리: 겹친 그림은 '앉은 사람과 그 아래 ✕'라서 네 자리 모두에서 참이다. 번호를 맞히면 고른 자리의 한마디를 힌트가 아니라 본문으로 보여 준다
 const BOXR={sofa:'등을 푹 기대는 자리',table:'누군가와 마주 앉는 자리',desk:'혼자 앉아 무언가 적는 자리',floor:'의자 없이, 바닥에 그대로 앉는 자리'};
 const boxRiddle=()=>BOXR[S.boxKind]||'앉는 자리';
-const TESTI={window:'상자요? 창문은 못 받았대요. 여닫을 게 하나도 없는 데로 갔다고요.',closet:'상자요? 옷장은 못 받았대요. 서 있을 때 쓰는 데는 아니래요.',bed:'상자요? 이불은 못 받았대요. 눕는 데도 아니라고요.'};
 // v1.9: 이야기를 다시 써서 모든 대사를 새로 녹음했다. 음원 앞말은 하나뿐이다.
 const CL=k=>'v19_'+k;
 let S=fresh();
-function fresh(){return {v:12,step:'s-start',limit:90,deadline:null,muted:false,guest:'',lockMode:'phys',mirrorOK:true,
-  code:{door:[],meta:BOXNUM},gift:{on:false,msg:''},spot:{},mem:{},found:[],hints:{},wrong:{},lockUntil:{},times:{},t0:{},
-  occasion:'',firstDate:'',dateKind:'',boxNote:false,setupTab:'eve',boxKind:'',realDay:'',hostNotes:{},hostAppear:false,letter:false,eye:null,eyeSeen:{},survey:{},seen:{},w5:false,w1:false,timedOut:false,pend:null,
-  hubIntro:false,boxFound:false,metaIntro:false,metaCode:false,plateSeen:false,plateDone:false,giftZoom:0,giftShown:false,startedAt:null,endedAt:null,midnight:false,gapDone:false,endGiven:false,endTold:false,nameFilled:false};}
-function load(){try{const t=localStorage.getItem(KEY);if(t){const o=JSON.parse(t);if(o&&o.v===12&&o.code&&o.code.door&&o.code.door.length)return o;}}catch(e){}return null;}
+function fresh(){return {v:13,step:'s-start',limit:90,deadline:null,muted:false,lockMode:'phys',mirrorOK:false,
+  code:{door:[],meta:BOXNUM},gift:{on:false},spot:{},mem:{},got:{},found:[],hints:{},wrong:{},lockUntil:{},times:{},t0:{},foundIn:{},
+  rel:'love',kitOK:false,letterOK:false,setupTab:'eve',boxKind:'',hostAppear:false,sign:null,nameGone:false,keepSaid:false,eye:null,eyeSeen:{},survey:{},seen:{},w5:false,w1:false,timedOut:false,pend:null,
+  hubIntro:false,metaIntro:false,metaCode:false,letterRead:false,plateDone:false,giftZoom:0,giftShown:false,startedAt:null,endedAt:null,midnight:false,gapDone:false,endGiven:false,songDone:false,songOwn:false,endTold:false,nameFilled:false};}
+function load(){try{const t=localStorage.getItem(KEY);if(t){const o=JSON.parse(t);if(o&&o.v===13&&o.code&&o.code.door&&o.code.door.length)return o;}}catch(e){}return null;}
 function save(){let ok=true;try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){ok=false;}$('#saveWarn').hidden=ok;return ok;}
 function clearSave(){try{localStorage.removeItem(KEY);localStorage.removeItem(OLDKEY);SPOTS.forEach(k=>localStorage.removeItem(IMG+k));}catch(e){}}
 function getImg(k){try{return localStorage.getItem(IMG+k);}catch(e){return null;}}
 function putImg(k,d){try{localStorage.setItem(IMG+k,d);return true;}catch(e){return false;}}
 const chr10=String.fromCharCode(10);
-let SCR=0;
+let SCR=0,ACTT=Date.now(),NUDGED=false;
 function show(id){
   SCR++;RP++;stopVoices();Object.keys(BUSY).forEach(k=>delete BUSY[k]);
   document.querySelectorAll('.screen').forEach(e=>{e.hidden=(e.id!==id);});
   S.step=id;const i=PLAY.indexOf(id);$('#prog').style.width=(i<0?(id==='s-end'||id==='s-survey'?100:0):((i+1)/PLAY.length*100))+'%';
-  if(STEPS.includes(id))save();window.scrollTo(0,0);$('#restBtn').hidden=!(S.startedAt&&PLAY.includes(id));
+  if(STEPS.includes(id))save();plateTop();ACTT=Date.now();NUDGED=false;window.scrollTo(0,0);$('#restBtn').hidden=!(S.startedAt&&PLAY.includes(id));
   const h=document.querySelector('#'+id+' h2');if(h&&h.tabIndex===-1){try{h.focus({preventScroll:true});}catch(e){}}
 }
 const later=(ms,fn)=>{const tok=SCR;setTimeout(()=>{if(tok===SCR)fn();},window.__FAST?Math.min(ms,20):ms);};
@@ -857,7 +866,7 @@ async function narrate(box,lines,maskEl){
   }finally{bgmDuck(false);}
 }
 const line=(a,extra)=>Object.assign({a,t:T[a]},extra||{});
-function waitTap(box,cue,label){return new Promise(res=>{typeLine(box,cue,'sfx');const b=document.createElement('button');b.type='button';b.className='btn ghost small';b.textContent=label;
+function waitTap(box,cue,label,lamp){return new Promise(res=>{typeLine(box,cue,'sfx');if(lamp){const l=document.createElement('div');l.className='lamp';l.textContent='어두우면 이 빛에 비춰 적으세요';box.appendChild(l);}const b=document.createElement('button');b.type='button';b.className='btn ghost small';b.textContent=label;
   const scr=SCR;const t=setInterval(()=>{if(scr!==SCR){clearInterval(t);b.remove();res();}},300);b.onclick=()=>{clearInterval(t);b.remove();res();};box.appendChild(b);});}
 
 /* ---------- 저장 능력(claude.ai) ---------- */
@@ -918,9 +927,9 @@ const ROOM={door:['첫 번째는 문패가 있는 곳, 현관이에요.'],
   closet:['사람 대신 어깨 모양만 줄지어 걸려 있는 것은 무엇일까요?','옷이 걸린 곳이에요. 옷장이나 행거를 보세요.'],
   window:['"아무도 드나들지 않는 문"이 핵심이에요. 사람은 안 지나가고, 햇살과 바람만 들어오는 문은?','창가예요. 커튼이나 블라인드 근처를 보세요.'],
   bed:['"문고리 없는 문"은 진짜 문이 아니에요. 밤마다 들추고 들어가는 천은?','이불, 잠자는 곳(침대)이에요.'],
-  box:['세 문의 말을 겹쳐 보세요. 여닫는 데가 아니고, 서 있는 데가 아니고, 눕는 데도 아니에요. 그럼 사람은 거기서 뭘 할까요?']};
+  box:[]};
 const BOXROOM={sofa:'소파예요. 쿠션 뒤와 아래를 보세요.',table:'식탁 의자예요. 의자 밑을 보세요.',desk:'책상 의자예요. 의자 밑과 뒤를 보세요.',floor:'바닥에 앉는 자리예요. 방석이나 좌식 의자 아래를 보세요.'};
-function whereList(k){const sp=S.spot[k]||{};const has=!!getImg(k);const L=ROOM[k].slice();if(k==='box'){L.push('앉는 자리예요. 상자를 받은 데는 … "'+boxRiddle()+'"');if(BOXROOM[S.boxKind])L.push(BOXROOM[S.boxKind]);}
+function whereList(k){const sp=S.spot[k]||{};const has=!!getImg(k);const L=ROOM[k].slice();if(k==='box'){if(BOXROOM[S.boxKind])L.push(BOXROOM[S.boxKind]);}
   if(has){L.push({photo:k,level:0,txt:'문패가 그 자리를 본 흐릿한 조각이에요.'});L.push({photo:k,level:2,txt:'정확한 자리'+(sp.where?': '+sp.where:'')});}
   else if(sp.where)L.push('정확한 자리: '+sp.where);
   return L;}
@@ -930,85 +939,97 @@ function H(){return {
       '키 네 개에 손의 온기가 남아 있어요. 쪽지: "손이 떠난 자리는, 천천히 식어." 그럼 제일 많이 식은 자리는, 언제 누른 걸까요? 화면 아래 막대는 왼쪽이 차갑고 오른쪽이 따뜻해요.',
       '가장 차가운(파란) 흔적이 처음, 가장 뜨거운(하얀) 흔적이 마지막으로 누른 숫자예요.','정답: '+S.code.door.join(' ')]},
   fridge:{where:whereList('fridge'),
-    how:['◆ 장 자체가 반쪽 두 개예요. 쪽지: "반으로 접어 무늬끼리 마주 보게 하면, 원래 하나였던 게 보여. 빛이 있어야 해."',
+    how:['◆ 장 자체가 반쪽 두 개예요. 쪽지: "둘이 얼굴을 꼭 맞대고, 환한 데로 가면 말이 돼." 두 얼굴이 맞닿으려면 종이를 어떻게 해야 할까요?',
       '가운데 점선을 따라, 무늬가 있는 면끼리 맞닿게 반으로 접으세요. 접는 선 양 끝의 검은 삼각형이 맞닿고, 네 모서리 검은 네모가 겹치게 맞춥니다.',
-      '접은 채로 천장 등이나 창문, 휴대폰 손전등에 대고, 뒤쪽에서 팔을 쭉 뻗어 보세요. 글자 세 개가 떠올라요.',
+      '접은 채로 천장 등이나 창문, 휴대폰 손전등에 대고, 뒤쪽에서 팔을 쭉 뻗어 보세요([등불] 화면은 한 글자씩 옮겨 가며 볼 때 써요). 글자 세 개가 떠올라요.',
       '글자가 흐리면 접은 선이 1~2mm 어긋난 거예요. 네 모서리 검은 네모가 각각 하나로 겹쳐 보일 때까지 살짝 밀어 맞추세요.',
       '혼자라면: 모서리를 맞춘 뒤 투명 테이프로 두 군데 붙여 고정하고, 휴대폰 손전등을 위로 향하게 바닥에 둔 다음 그 위에 종이를 대 보세요.',
       {html:'제대로 겹치면 대략 이런 모양이 떠올라요(일부러 흐리게): <img alt="" style="display:block;width:100%;max-width:320px;margin:6px auto;filter:blur(3.5px);image-rendering:pixelated;background:#fff" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAbwAAAC0CAAAAADK/8baAAAFH0lEQVR4nO2d247cIBAFIZr//2VHivNA1NutA9ijHFT1tOvBwLiE1Wou09sfrvYzffj0/rsmKzler8vE1tt2bX3y09hK3cOspPIc1np4f/or6TkYgDxjkGcM8oxBnjGf8Z8ssorRUUYdR2WxViwZ+6Bwle3W/VTKzEaPSnR6bfSfkWcM8oxBnjHIMwZ5xnxiJFNfUTKKenTaJusZr1xyf7JWZnOtSotZ/WvXs2dIbtMeXpvGIM8Y5BmDPGM+yvz4fn6yvzxD3YT+KKsFsntjDXo+s23H5Nn3ZeQZgzxjkGcM8oxBnn9uc23WuI6XskxdHbv2pXWbTZ6bruPVtZWiStyoxLSzT4CRZwzyjEGeMcgzBnn+uU093ziyFnPu5PqUqFjPao7o30KfPddzwpG6JzeMPGOQZwzyjEGeMcgzptcZS2WefZ861n2qD1e4ou9Gf6p1/dkqqwsYecYgzxjkGYM8Y5B31p702Uzje7wR9/bker0fp773KfQ96TeMPGOQZwzyjEGeMcgzps/Oia/l7vSzJbMWd3a4j+i71/e/UV3P7OqFeC8jzxjkGYM8Y5BnDPJO2SX03rrHWEbfC1OXiShRXESpX+mPfjZU/cyzFplJPwRem8YgzxjkGYM8Yx5etzm7BzyrQe/PFVpU6szKv7FyVYk/lRpuyG0eAq9NY5BnDPKMQd5Ze9JnT9Rc23Md741ktSnrG3tZ53fOw9Sj3LF8XT+5zUPgtWkM8oxBnjHIOyu3+c/Hr+X91lY27nBtnya6toYzlqlL1r0a72XkGYM8Y5BnDPKMQd6Jv5Pevn4O0nfo8hnv9ZmZsbzS7sjaGafMpB8Cr01jkGcM8oxB3im/XLm2xrIJ2VE9k5m1MpszvJKa12b5++QJmcq++zqSzPowwsgzBnnGIM8Y5BmDPP896c/m9JT597pOPe7toa21eur698+f38kbZ31g5BmDPGOQZwzyjEGeMX+Dl/1o6g3039zpD11vS9naZ/fXK2tKbxh5xiDPGOQZgzxjkHfKus3/IcKcpU/GinU9s3velSh9tg96fMvIMwZ5xiDPGOQZgzz/Pek/fCBHULNz1rMxW+zPDldZm74S9Q3qJxP/ZuQZgzxjkGcM8oxB3im7hJqc31uLOWfvfSOu60lb+pX3mN2xxcgzBnnGIM8Y5BmDPP+Z9LU5dP3c8qx8pD7LPdbTw9/jXbM9VFp/G/17MfKMQZ4xyDMGecYg75TfSd9Zr6hQn0q0s2umhzpHnjoz8+3Ic/acKEaeMcgzBnnGIM8Y5J0yk67PhkdmI8+1qFWPx3rZ27rmrK3vU68aZeQZgzxjkGcM8oxB3innbbal2ee2UX4tlpuNOSOz60u/H3NmuWVym4fAa9MY5BmDPGOQ579us965M1JHX8o5lrF+ZSeOssOoLc2tz346thLvqiPStW+dwcgzBnnGIM8Y5BmDvFPO23z2zKKxfKxNP0lez152oQ9K9KugrzKNZbK7lNaZST8EXpvGIM8Y5BmDPP91m1kUp6+urOed9Znutf1HI7H/EWWvkLI3PLvrqSxuVgPnbdrDa9MY5BmDPGOQd2JuczafObu/ZmcXj75XPbKWj43lZ/OoStyuxLqcgHQIvDaNQZ4xyDMGeWedgKTPcdfRkbKqM6tHaSWjjkWf2k2ftaVEpNmz0lcR3DDyjEGeMcgzBnnGIO+U3ObOrLFy72w9TSjfhNhydj/ObJ5Wj2+filRvGHnGIM8Y5BmDPGOQ13z5DTgJyKTegRUfAAAAAElFTkSuQmCC">'},
       '정답: 우리집 (집만 적어도 돼요)']},
   bath:{where:whereList('bath'),
     how:[
-      '쪽지: "거울은 따뜻한 비가 내린 뒤에야 기억해." 욕실에서 내리는 따뜻한 비는 뭘까요?',S.mirrorOK?'세면대나 샤워기의 더운물을 1~2분 틀어 거울 전체에 김이 서리게 하세요(데지 않게 물에는 손대지 마세요). 선이 드러나요. 김이 잘 안 서리는 거울이면 [거울에 아무것도 안 보여요]를 누르세요.':'이 집 거울은 화면에 옮겨 뒀어요. 화면 속 거울 아래에서 [더운물 틀기]를 누르면 김이 서리고, 선이 드러나요.',
+      '쪽지: "거울은, 따뜻한 비가 내린 뒤에야 기억해." 욕실에서 내리는 따뜻한 비는 뭘까요?',S.mirrorOK?'세면대나 샤워기의 더운물을 1~2분 틀어 거울 전체에 김이 서리게 하세요(데지 않게 물에는 손대지 마세요). 선이 드러나요. 김이 잘 안 서리는 거울이면 [거울에 아무것도 안 보여요]를 누르세요.':'이 집 거울은 이 화면에 있어요. 거울 아래에서 [더운물 틀기]를 누르면 김이 서리고, 선이 드러나요.',
       {html:'거울에 드러난 선을 ● 타일 아홉 칸 카드 위에 같은 모양으로 옮겨 그리고, 동그라미(시작)부터 지나는 글자를 이어 읽으세요. 이 모양이에요: '+PATTERN_SVG},
       '선은 마, 지, 막을 지나요. 마지막 획이 어느 쪽으로 꺾이는지 거울을 다시 보세요.','정답: 마지막밤']},
   closet:{where:whereList('closet'),
-    how:['겉옷 여덟 벌에 글자 이름표와 세탁 그림이 걸려 있어요. 쪽지에 적힌 "맡기지 않는" 세 가지가, 종이 아래 그림 풀이의 어느 그림인지 맞춰 보세요.',
-      '돌아가는 통 = 세탁기나 건조기(숫자 적힌 대야 · 네모 속 동그라미), 한낮의 해 = 햇볕(해 그림), 뜨거운 쇠 = 뜨거운 다리미(점 셋). 하나라도 있는 겉옷은 지워요. X가 그어진 그림은 "하지 않기"라서 맡긴 게 아니에요.',
-      '세 벌이 남아요. 이름표를 위에서부터 이어 읽어 보세요. 옷에서 맨 처음 채우는 것이에요.','정답: 첫단추']},
+    how:['겉옷 여덟 벌에 글자 이름표와 세탁 그림이 걸려 있어요. 쪽지에 적힌 세 가지(돌아가는 통 · 한낮의 해 · 뜨거운 쇠)가, 종이 아래 그림 풀이의 어느 그림인지 맞춰 보세요.',
+      '돌아가는 통 = 세탁기나 건조기(숫자 적힌 대야 · 네모 속 동그라미), 한낮의 해 = 햇볕(해 그림), 뜨거운 쇠 = 뜨거운 다리미(점 셋). 하나라도 맡긴 겉옷은 지워요. X가 그어진 그림은 "하지 않기"라서 맡긴 게 아니에요.',
+      '세 벌이 남아요. 이름표를 걸린 순서대로, 위에서부터 이어 읽어 보세요.','정답: 첫단추']},
   window:{where:whereList('window'),
     how:['쪽지: "아무 일도 없는 시간을 하나 접어 뒀어." 커튼은 어떻게 접혀 있죠? 띠를 그렇게 주름잡아 보세요(블라인드뿐인 집이면 부채를 떠올려 보세요).','띠를 병풍처럼 접어 보세요. 몇몇 칸이 뒤로 숨어요. 띠에는 접는 선이 두 가지 있어요: 긴 선과 점이 섞인 선(—·—), 짧은 점선(- -).',
       '숫자 면을 내 쪽으로 들고, —·— 선에서는 종이를 내게서 먼 쪽으로, - - 선에서는 내 쪽으로 꺾어요. 숨는 칸 세 개가 뒤로 감춰지고 경계의 숫자 세 개가 온전히 이어지면 맞게 접은 거예요.','정답: 4 2 0']},
   bed:{where:whereList('bed'),
-    how:['쪽지: "울타리 안의 양만, 순서대로 세면 노래가 돼." 울타리를 넘어간 양은 빼요. 양 목에 작은 번호가 있어요. 그림 왼쪽부터가 아니라 1번부터 차례로 세어 보세요.','울타리 가로대 다섯 줄은 오선지, 양은 음표예요. 번호 순서대로, 방울에 "도"가 적힌 1번 양부터 한 칸(줄과 사이) 오를 때마다 레, 미, 파, 솔, 라.',
+    how:['쪽지: "울타리 안의 양만, 순서대로." 울타리를 넘어간 양은 빼요. 양 목에 작은 번호가 있어요. 그림 왼쪽부터가 아니라 1번부터 차례로 세어 보세요.','울타리 가로대 다섯 줄은 오선지, 양은 음표예요. 번호 순서대로, 방울에 "도"가 적힌 1번 양부터 한 칸(줄과 사이) 오를 때마다 레, 미, 파, 솔, 라.',
       '모두 아는 동요예요. 반짝반짝…','정답: 도 도 솔 솔 라 라 솔']},
-  meta:{where:whereList('box'),how:!S.boxFound?[]:['"반짝반짝"까지는 빼고, 그다음 세 글자. 빈칸 세 개를 노래로 불러 보세요. 건반한테만 알려 줬다고 했으니, 답도 건반에 있어요.',
-      '양 목의 번호는 세는 차례였어요. 이번에는 건반이에요. 그 세 글자를 칠 때 누른 건반 아래에 뭐가 적혀 있었나요?',
-      '작 · 은 · 별 = 라 · 라 · 솔. 건반 아래 작은 번호를 차례로 읽어요.','정답: '+BOXNUM.split('').join(' ')]},
-  plate:{where:[],how:['상자 속 문패 카드를 ▣ 문패의 눈으로 비춰 보세요. 카메라가 잘 안 되면 문패의 눈 화면 아래 "카메라 없이 보기"를 누르세요.']},
+  meta:{where:S.metaCode?whereList('box'):[],how:S.metaCode?[]:['✦ · ▲ · ✿ 세 종이의 맨 아래를 나란히 놓아 보세요. 닮은 무늬가 있죠. 모서리의 검은 네모는, 냉장고 종이에서도 봤어요.',
+      '이번에는 접지 않아요. 세 장 모두 글씨가 보이게, 같은 쪽을 위로 해서 그대로 포개 보세요. 왼쪽 위 세모는 세모끼리, 네모는 네모끼리.',
+      '방 불을 끄고, 포갠 종이를 [등불] 화면이나 휴대폰 손전등, 천장 등에 대 보세요. 흐리면 한 장씩 살짝 밀어 맞추세요.',
+      {html:'종이가 잘 안 비치면, 화면에서 겹쳐 볼게요: '+OVSVG},'정답: '+BOXNUM.split('').join(' ')+' · 앉은 사람의 밑이에요.']},
+  plate:{where:[],how:['편지의 빈 네모를 세어 보세요. 오늘 찾은 말과 글자 수가 같은 줄이 있어요.','위에서부터: 첫 단추는, / 네 시 이십 분에는, / 우리 집에서,']},
 };}
+// 찾는 중에는 자리 힌트만, 푸는 중에는 풀이 힌트만 보인다. 남은 개수를 적고 마지막 하나는 이름을 바꿔 알린다
+const phaseOf=rec=>rec==='meta'?(S.metaCode?'where':'how'):rec==='plate'||S.got[rec]?'how':'where';
 function hintBlock(rec){const wrap=document.createElement('div');wrap.className='hintrow';
-  const box=document.createElement('div');box.className='hintbox';const r=document.createElement('div');r.className='row';
-  const mk=(kind,label)=>{const arr=H()[rec][kind];if(!arr||!arr.length)return;const b=document.createElement('button');b.type='button';b.className='btn ghost small';b.textContent=label;
-    b.onclick=()=>{const k=rec+'_'+kind;const n=(S.hints[k]||0)+1;const list=H()[rec][kind];if(n>list.length)return;S.hints[k]=n;save();renderHints(rec,box);if(n>=list.length)b.disabled=true;};
-    if((S.hints[rec+'_'+kind]||0)>=arr.length)b.disabled=true;r.appendChild(b);};
-  mk('where','어디에 있죠?');mk('how','어떻게 풀죠?');wrap.append(r,box);renderHints(rec,box);return wrap;}
-function wireHints(){document.querySelectorAll('section .hintrow[data-rec]').forEach(row=>{const rec=row.dataset.rec;row.textContent='';const b=hintBlock(rec);row.append(...b.childNodes);});}
-function renderHints(rec,box){box.textContent='';const h=H()[rec];
-  [['where','위치'],['how','풀이']].forEach(([k,lab])=>{const n=S.hints[rec+'_'+k]||0;for(let i=0;i<n&&i<h[k].length;i++){const d=document.createElement('div');d.className='hint';const it=h[k][i];
+  const box=document.createElement('div');box.className='hintbox';const kind=phaseOf(rec),k=rec+'_'+kind;const b=document.createElement('button');b.type='button';b.className='btn ghost small';
+  const lab=()=>{const list=H()[rec][kind],left=list.length-(S.hints[k]||0);b.hidden=!list.length;b.disabled=left<=0;
+    b.textContent=left<=0?'힌트를 다 봤어요':left===1&&rec!=='plate'?(kind==='how'?'정답 보기':'정확한 자리 보기'):(kind==='how'?'풀이 힌트':'어디에 있죠?')+' · '+left+'개 남음';};
+  b.onclick=()=>{const n=(S.hints[k]||0)+1;if(n>H()[rec][kind].length)return;S.hints[k]=n;save();renderHints(rec,box);lab();};
+  lab();wrap.append(b,box);renderHints(rec,box);return wrap;}
+function wireHints(){document.querySelectorAll('section .hintrow[data-rec]').forEach(row=>{row.textContent='';row.append(...hintBlock(row.dataset.rec).childNodes);});}
+// 장면마다 '찾는 중'과 '푸는 중'을 나눈다
+function phase(rec){const sec=$('#s-'+rec),got=!!S.got[rec];sec.querySelectorAll('.p-find').forEach(e=>{e.hidden=got;});sec.querySelectorAll('.p-solve').forEach(e=>{e.hidden=!got;});wireHints();}
+function gotIt(rec){if(S.got[rec])return;S.got[rec]=true;if(S.t0['s-'+rec])S.foundIn[rec]=Math.round((Date.now()-S.t0['s-'+rec])/1000);save();tone(880,.25,{gain:.06});}
+document.querySelectorAll('.gotBtn').forEach(b=>b.onclick=()=>{gotIt(b.dataset.rec);enter('s-'+b.dataset.rec);});
+// 5분 동안 아무것도 안 하면 장면마다 한 번만 말을 건다
+['pointerdown','keydown','input'].forEach(e=>document.addEventListener(e,()=>{ACTT=Date.now();},true));
+setInterval(()=>{if(NUDGED||S.pausedAt||Date.now()-ACTT<300000||!['s-door','s-fridge','s-bath','s-hub','s-closet','s-window','s-bed','s-meta'].includes(S.step))return;NUDGED=true;pulseHints();announce('idl');},5000);
+// 등불: 종이를 화면 위에 대고 비춰 본다. 종이 너머로 눌려도 안 닫히게, 단추를 길게 눌러야 꺼진다
+document.querySelectorAll('.lampBtn').forEach(b=>b.onclick=()=>{$('#lampBox').hidden=false;keepAwake();});
+let lampT=null;$('#lampClose').onpointerdown=()=>{clearTimeout(lampT);lampT=setTimeout(()=>{$('#lampBox').hidden=true;},900);};
+$('#lampClose').onpointerup=$('#lampClose').onpointerleave=$('#lampClose').onpointercancel=()=>clearTimeout(lampT);
+$('#lampClose').onkeydown=e=>{if(e.key==='Enter')$('#lampBox').hidden=true;};
+function renderHints(rec,box){box.textContent='';const h=H()[rec],ph=phaseOf(rec);
+  [['where','위치'],['how','풀이']].filter(x=>x[0]===ph).forEach(([k,lab])=>{const n=S.hints[rec+'_'+k]||0;for(let i=0;i<n&&i<h[k].length;i++){const d=document.createElement('div');d.className='hint';const it=h[k][i];
     if(typeof it==='string')d.textContent=lab+' '+(i+1)+' · '+it;
     else if(it.html)d.innerHTML=lab+' '+(i+1)+' · '+it.html;
     else if(it.photo){d.textContent=lab+' '+(i+1)+' · '+it.txt;const cv=photoEl(it.photo,it.level);if(cv)d.appendChild(cv);}
     box.appendChild(d);}});}
 
 /* ---------- 호스트 준비 (입력마다 바로 저장) ---------- */
-const HIDE={door:['☾','현관','신발장 안, 우산꽂이, 현관 매트 밑'],fridge:['◆','주방 · 냉장고 근처','주방 서랍, 도마 뒤, 싱크대 아래 칸 (말지 말고 평평하게 · 냉장고 안·문 칸은 결로로 종이가 젖어요)'],
+const HIDE={door:['☾','현관','신발장 안, 우산꽂이, 현관 매트 밑'],fridge:['◆','주방 · 냉장고 근처','주방 서랍, 도마 뒤, 싱크대 아래 칸 (접지도 말지도 말고 평평하게 · 냉장고 안·문 칸은 결로로 종이가 젖어요)'],
   bath:['●','욕실 · 세면대 근처','세면대 아래 수납장, 수건 사이, 휴지 선반'],closet:['▲','옷이 걸린 곳','걸린 겉옷 주머니 속, 옷장 서랍 맨 아래'],
-  window:['✦','창가','커튼 뒤 창틀, 블라인드 줄 근처, 화분 밑'],bed:['✿','잠자는 곳','베개 커버 속, 매트리스 모서리 아래, 협탁 서랍'],box:['✕','앉는 자리 (4번에서 고른 곳)','소파 쿠션 뒤, 의자 밑, 방석 아래 (눈에 띄지 않게 · 서랍이나 침대는 안 돼요)'],gift:['🎁','선물','어디든']};
+  window:['✦','창가','커튼 뒤 창틀, 블라인드 줄 근처, 화분 밑'],bed:['✿','잠자는 곳','베개 커버 속, 매트리스 모서리 아래, 협탁 서랍'],box:['✕','앉는 자리 (3번에서 고른 곳)','소파 쿠션 뒤, 의자 밑, 방석 아래 (눈에 띄지 않게 · 서랍이나 침대는 안 돼요)'],gift:['🎁','선물','어디든']};
 function newGame(){
   S=fresh();
   const d=shuffle([0,1,2,3,4,5,6,7,8,9]);S.code.door=d.slice(0,4);
-  SPOTS.forEach(k=>{S.spot[k]={where:'',fx:.5,fy:.5,hid:false};});
+  SPOTS.forEach(k=>{S.spot[k]={where:k==='gift'||k==='box'?'':HIDE[k][2].split(/[,(.]/)[0].trim(),fx:.5,fy:.5,hid:false};});
   S.step='s-setup';save();
 }
+// 편지 예시: 지어낸 과거가 들어가지 않게 지금과 앞으로의 말만 쓴다. 그대로 베껴도 된다
+const LETTER={love:[['첫 단추는,','그 사람한테 처음 해 주고 싶은 것은?','내일 아침에 내가 채워 줄게.'],['네 시 이십 분에는,','그 시간에 같이 하고 싶은 것은?','아무것도 안 하고 같이 있자.'],['우리 집에서,','집에서 그 사람이 꼭 하는 버릇은?','양말 좀 뒤집지 마. 그래도 좋아.']],
+  apart:[['첫 단추는,','그 사람한테 처음 해 주고 싶은 것은?','다음에 만나면 내가 채워 줄게.'],['네 시 이십 분에는,','그 시간에 같이 하고 싶은 것은?','아무것도 안 하고 같이 있자.'],['우리 집에서,','오늘 그 사람이 어땠으면 좋겠나요?','오늘은 늦게까지 놀다 가.']],
+  friend:[['첫 단추는,','먼저 해 주고 싶은 것은?','내가 채울게. 넌 그냥 와.'],['네 시 이십 분에는,','그 시간에 같이 하고 싶은 것은?','떡볶이 먹으러 가자.'],['우리 집에서,','놀러 온 사람에게 해 주고 싶은 말은?','제일 편한 자리는 네 자리야.']]};
+function letterHelp(){const b=$('#letterEx');b.textContent='';(LETTER[S.rel]||LETTER.love).forEach(([w,q,e])=>{const p=document.createElement('p');p.className='small';const x=document.createElement('b');x.textContent=w;const h=document.createElement('span');h.className='handw';h.textContent=e;p.append(x,document.createTextNode(' '+q),document.createElement('br'),h);b.appendChild(p);});}
 function renderSetup(){
-  $('#guest').value=S.guest||'';$('#hostMsg').value=S.gift.msg||'';$('#realDay').value=S.realDay||'';$('#kitOK').checked=!!S.kitOK;$('#kitOK').onchange=()=>{S.kitOK=$('#kitOK').checked;save();check();};$('#boxNote').checked=!!S.boxNote;$('#boxNote').onchange=()=>{S.boxNote=$('#boxNote').checked;save();};S.hostNotes=S.hostNotes||{};
-  ['window','closet','bed'].forEach(k=>{const e=$('#hn_'+k);e.value=S.hostNotes[k]||'';e.oninput=()=>{S.hostNotes[k]=e.value.trim().slice(0,60);save();};});
-  chipGroup('#teaChips',TEA,TEA.some(t=>t[0]===(S.hostNotes.window||''))?(S.hostNotes.window||''):null,v=>{S.hostNotes.window=v;$('#hn_window').value=v;save();});
-  $('#firstDate').value=S.firstDate||'';$('#firstDate').oninput=()=>{S.firstDate=($('#firstDate').value||'').replace(/[^0-9]/g,'').slice(0,4);save();dateInfo();check();};
-  chipGroup('#kindChips',DKIND,S.dateKind,v=>{S.dateKind=v;save();check();});
-  dateInfo();
-  chipGroup('#boxChips',[['sofa','소파'],['table','식탁 의자'],['desk','책상 의자'],['floor','바닥 (방석·좌식 의자)']],S.boxKind,v=>{S.boxKind=v;save();check();});
-  $('#occasion').value=S.occasion||'';$('#occasion').oninput=()=>{S.occasion=$('#occasion').value.trim().slice(0,40);save();};
-  chipGroup('#limitChips',[[45,'45분'],[60,'60분'],[90,'90분'],[0,'제한 없음']],S.limit,v=>{S.limit=v;save();});
+  [['#kitOK','kitOK'],['#letterOK','letterOK']].forEach(([q,k])=>{$(q).checked=!!S[k];$(q).onchange=()=>{S[k]=$(q).checked;save();check();};});
+  chipGroup('#relChips',[['love','같이 사는 연인·부부'],['apart','따로 사는 연인'],['friend','친구·가족']],S.rel,v=>{S.rel=v;save();letterHelp();});letterHelp();
+  chipGroup('#boxChips',[['sofa','소파'],['table','식탁 의자'],['desk','책상 의자'],['floor','바닥 (방석·좌식 의자)']],S.boxKind,v=>{S.boxKind=v;S.spot.box.where='';save();renderHide();check();});
+  chipGroup('#limitChips',[[60,'60분'],[90,'90분 (추천)'],[0,'제한 없음']],S.limit,v=>{S.limit=v;save();});
   chipGroup('#lockChips',[['phys','자물쇠 있음'],['app','자물쇠 없음']],S.lockMode,v=>{S.lockMode=v;lockInfo();save();});lockInfo();
   chipGroup('#giftChips',[[false,'없음 · 직접 건넬게요'],[true,'숨겨 뒀어요']],S.gift.on,v=>{S.gift.on=v;renderHide();check();save();});
-  chipGroup('#hostChips',[[false,'옆에 있을게요 (추천)'],['door','문으로 들어올게요']],S.hostAppear||false,v=>{S.hostAppear=v;save();});
-  chipGroup('#letterChips',[[false,'손편지 없음'],[true,'손편지 있음']],!!S.letter,v=>{S.letter=v;save();});
-  chipGroup('#mirrorChips',[[true,'비누 거울로 (시험에서 선이 보였어요)'],[false,'앱 그림으로 (빠름 · 김서림 방지 거울)']],S.mirrorOK,v=>{S.mirrorOK=v;save();check();});
+  chipGroup('#hostChips',[[false,'옆에 있을게요 (추천)'],['door','문으로 들어올게요']],S.hostAppear||false,v=>{S.hostAppear=v;save();hostJob();});hostJob();
+  chipGroup('#mirrorChips',[[false,'화면 속 거울 (추천)'],[true,'진짜 거울에 비누로']],S.mirrorOK,v=>{S.mirrorOK=v;save();check();});
   $('#patternBox').innerHTML=PATTERN_SVG;renderHide();setupInit();check();
+  let pr=[];$('#prMsg').textContent='';buildPiano($('#prPiano'),i=>{pianoNote(PIANO[i][1]);pr.push(i);if(pr.length>=7&&pr.slice(-7).every((v,j)=>v===TUNE2[j]))$('#prMsg').textContent='됐어요. 그때도 이렇게만 쳐 주세요.';});
 }
-// 아무 일도 없는 네 시 이십 분에 같이 하고 싶은 것(선택). 고르면 창가 종이를 푼 뒤와 엔딩에 그대로 나온다
-const TEA=[['','고르지 않음'],['이 시간엔, 옆에서 낮잠이나 자자.','낮잠'],['이 시간엔, 동네 한 바퀴 돌자.','동네 한 바퀴'],['이 시간엔, 간식 하나 나눠 먹자.','간식 하나'],['이 시간엔, 아무 말 없이 같이 있자.','아무 말 없이 있기']];
-function dateInfo(){const v=S.firstDate||'';
-  $('#dateMsg').textContent=validDate(v)?'좋아요. '+MD(v)+'은 종이에 찍히지 않아요. 옷장 종이를 푼 사람에게만 문패가 보여 줘요.':v.length===4?'없는 날짜예요. 월·일 네 자리로 적어 주세요(예: 0304).':'아직 비어 있어요. 적어야 준비를 끝낼 수 있어요.';}
+function hostJob(){$('#hostJob').textContent=S.hostAppear==='door'?'상자를 연 뒤 플레이어가 1분 30초를 앉아서 기다립니다. 그때 조용히 나가 5~10분쯤 기다리세요. 문 안에서 반짝반짝 노래가 되풀이되면 들어와, 휴대폰 건반으로 그 뒤를 이어 쳐 주세요.':'자정이 지나 문패가 "…거기서, 끝이에요?" 하고 물으면, 옆에서 휴대폰 건반으로 그 뒤를 이어 쳐 주세요.';}
 // 인쇄 파일 보내기: 모든 집이 같은 PDF 한 벌이라 그대로 보내면 된다(이름·날짜는 들어 있지 않다)
 const PDFURL='https://wndud5148.github.io/moonpae-test-room/kit.pdf';
 $('#kitSend').onclick=async()=>{const m=$('#kitMsg');try{if(navigator.share){await navigator.share({title:'인쇄 키트',url:PDFURL});return;}await navigator.clipboard.writeText(PDFURL);m.textContent='주소를 복사했어요. 프린터가 있는 컴퓨터로 보내세요.';}catch(e){if(e&&e.name==='AbortError')return;m.textContent='이 주소를 옮겨 적어 주세요: '+PDFURL;}};
 // 준비 화면: 전날 / 당일 두 묶음, 한 번에 한 칸만 펼친다. 끝난 칸에는 ✓
 let openStep='1';
-const eveDone=()=>validDate(S.firstDate)&&!!S.dateKind&&!!S.kitOK&&!!S.boxKind;
-const STEPOK={'1':()=>validDate(S.firstDate)&&!!S.dateKind,'2':()=>!!S.kitOK,'4':()=>!!S.boxKind,'5':()=>{const n=SPOTS.filter(k=>k!=='gift'||S.gift.on);return S.setupTab==='day'?n.every(k=>S.spot[k]&&S.spot[k].hid):n.every(k=>(S.spot[k].where||'').trim());},'6':()=>S.camOK===true};
+const eveDone=()=>!!S.kitOK&&!!S.letterOK&&!!S.boxKind;
+const STEPOK={'1':()=>!!S.kitOK,'2':()=>!!S.letterOK,'3':()=>!!S.boxKind,'4':()=>{const n=SPOTS.filter(k=>k!=='gift'||S.gift.on);return S.setupTab==='day'?n.every(k=>S.spot[k]&&S.spot[k].hid):n.every(k=>(S.spot[k].where||'').trim());},'5':()=>S.camOK===true};
 const steps=()=>[...document.querySelectorAll('#s-setup .step')];
 const stepOn=p=>p.dataset.day.split(' ').includes(S.setupTab)&&!(p.dataset.step==='7'&&!S.mirrorOK);
 function setupView(){const all=steps();if(openStep&&!all.some(p=>p.dataset.step===openStep&&stepOn(p)))openStep=(all.find(stepOn)||{dataset:{}}).dataset.step||'';
@@ -1022,15 +1043,11 @@ function setupInit(){steps().forEach(p=>{if(p.dataset.wired)return;p.dataset.wir
   document.querySelectorAll('#tabChips .chip').forEach(c=>c.onclick=()=>{S.setupTab=c.dataset.v;save();openStep='';const f=steps().find(p=>stepOn(p)&&STEPOK[p.dataset.step]&&!STEPOK[p.dataset.step]());openStep=f?f.dataset.step:'';setupView();});}
 $('#toDay').onclick=()=>{const c=document.querySelector('#tabChips .chip[data-v="day"]');c.onclick();};
 function lockInfo(){$('#lockInfo').textContent=S.lockMode==='phys'
-  ?'① 아래 버튼을 눌러 나오는 세 자리로, 자물쇠 설명서를 보고 번호를 바꾸세요. ② 잠그기 전에, 그 번호로 실제로 열리는지 꼭 확인하세요. ③ 문패 카드를 오려 QR이 접히지 않게 세로로 말아 파우치에 넣고 잠그세요. 옆에 플레이어가 없을 때 보세요.'
-  :'문패 카드를 오려 QR이 접히지 않게 말아 봉투에 넣고 테이프로 봉인하세요. 플레이어가 앱에서 번호를 맞히면 열어도 된다고 알려 줍니다.';$('#codeRow').hidden=S.lockMode!=='phys';}
-// 빠른 준비: 비어 있는 자리를 예시의 첫 자리로 채운다(호스트는 그 자리에 봉투를 놓고 체크만)
-$('#quickFill').onclick=()=>{SPOTS.forEach(k=>{if(k==='gift'||k==='box')return;const sp=S.spot[k];if(sp&&!sp.where)sp.where=HIDE[k][2].split(/[,(.]/)[0].trim();});save();renderHide();check();};
+  ?'① 자물쇠를 열어 둔 채로, 아래 단추로 나오는 세 자리로 번호를 바꾸세요. ② 빈 채로 한 번 잠갔다가 그 번호로 열어 보세요. ③ 편지를 휴대폰으로 찍어 두고(자물쇠가 고장 날 때 대비), 편지와 문패 카드를 넣고 잠그세요. ④ ✕ 꼬리표를 겉에 붙이세요.'
+  :'편지와 문패 카드를 봉투에 넣고 테이프로 봉한 뒤, ✕ 꼬리표를 겉에 붙이세요. 플레이어가 번호를 맞히면 문패가 열어도 된다고 알려 줍니다.';$('#codeRow').hidden=S.lockMode!=='phys';}
 $('#showCode').onclick=()=>{const o=$('#codeOut');o.textContent=o.textContent?'':S.code.meta.split('').join(' ');};
-// 빠른 준비: 거울은 앱 그림, 빈 자리는 추천 자리로. 사진은 찍지 않아도 된다.
-$('#quickPrep').onclick=()=>{S.mirrorOK=false;save();$('#quickFill').click();renderSetup();$('#quickMsg').textContent='빠른 준비로 맞췄어요: 거울은 앱 그림, 빈 자리는 추천 자리. 남은 일은 첫날 날짜 → 인쇄 → 자물쇠와 상자 자리 → 봉투 놓고 체크예요.';goStep('1','eve');};
 function renderHide(){const box=$('#hideList');box.textContent='';
-  SPOTS.forEach(k=>{if(k==='gift'&&!S.gift.on)return;const [sym,room,ex]=HIDE[k];const sp=S.spot[k];
+  SPOTS.forEach(k=>{if(k==='gift'&&!S.gift.on)return;if(k==='box'&&S.boxKind&&!S.spot.box.where)S.spot.box.where={sofa:'소파 쿠션 뒤',table:'식탁 의자 밑',desk:'책상 의자 밑',floor:'방석 아래'}[S.boxKind];const [sym,room,ex]=HIDE[k];const sp=S.spot[k];
     const d=document.createElement('div');d.className='hide';
     const h=document.createElement('div');h.className='hhead';const b=document.createElement('b');b.textContent=sym+' '+room;const sm=document.createElement('small');sm.textContent='예: '+ex;h.append(b,sm);
     const inp=document.createElement('input');inp.placeholder='정확한 자리 (예: 신발장 둘째 칸, 회색 운동화 속)';inp.value=sp.where||'';inp.setAttribute('aria-label',room+' 정확한 자리');inp.oninput=()=>{sp.where=inp.value.slice(0,60);save();check();};
@@ -1053,20 +1070,16 @@ function renderHide(){const box=$('#hideList');box.textContent='';
     d.append(h,inp,row,cv,msg);box.appendChild(d);if(getImg(k))redraw();});}
 function check(){const need=SPOTS.filter(k=>k!=='gift'||S.gift.on);const miss=need.filter(k=>!(S.spot[k]&&S.spot[k].hid));
   const noWhere=S.gift.on&&!(S.spot.gift&&(S.spot.gift.where||'').trim()||getImg('gift'));
-  const todo=[];if(!validDate(S.firstDate))todo.push(['첫날 날짜','1','eve']);if(!S.dateKind)todo.push(['어떤 첫날인지','1','eve']);if(!S.kitOK)todo.push(['키트 v1.9.1 확인','2','eve']);if(!S.boxKind)todo.push(['상자 자리','4','eve']);if(noWhere)todo.push(['선물 자리','5','day']);if(miss.length)todo.push(['숨겼어요 체크 '+miss.length+'곳','5','day']);
+  const todo=[];if(!S.kitOK)todo.push(['키트 v2.0 확인','1','eve']);if(!S.letterOK)todo.push(['편지와 이름 쓰기','2','eve']);if(!S.boxKind)todo.push(['상자 자리','3','eve']);if(noWhere)todo.push(['선물 자리','4','day']);if(miss.length)todo.push(['숨겼어요 체크 '+miss.length+'곳','4','day']);
   const ok=!todo.length;$('#setupDone').disabled=!ok;const st=$('#setupTop');st.textContent=ok?'남은 할 일 없음 · 맨 아래 "준비 완료"를 누르세요.':'남은 할 일 '+todo.length+'개 ';
   todo.slice(0,3).forEach(([t,n,tab])=>{const b=document.createElement('button');b.type='button';b.className='btn ghost small';b.textContent=t+' ▸';b.onclick=()=>goStep(n,tab);st.appendChild(b);});
   const noPhoto=need.filter(k=>!getImg(k)).length;
   $('#setupNeed').textContent=ok?(noPhoto?'준비 완료를 누를 수 있어요. 사진이 없는 자리 '+noPhoto+'곳은 글로 적은 자리만 힌트로 나갑니다.':'준비가 끝났습니다.'):'남은 할 일: '+todo.map(t=>t[0]).join(' · ');
   setupView();}
-$('#guest').oninput=()=>{S.guest=$('#guest').value.trim().slice(0,16);save();};
-$('#realDay').oninput=()=>{S.realDay=$('#realDay').value.trim().slice(0,80);save();};
 // 카메라 권한을 호스트가 미리 받아 둔다(플레이어가 첫 퍼즐에서 권한 창에 막히지 않게)
 $('#camTest').onclick=async()=>{const m=$('#camMsg');m.textContent='카메라를 여는 중…';
   try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw 0;const st=await withTimeout(navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false}),15000);st.getTracks().forEach(t=>t.stop());S.camOK=true;save();check();m.textContent='카메라 권한을 받아 두었어요. 대부분 다시 묻지 않지만, 아이폰은 새로고침하면 한 번 더 물을 수 있어요(허용을 누르면 돼요).';}
   catch(e){S.camOK=false;save();m.textContent='카메라를 열지 못했어요. 브라우저 설정에서 카메라를 허용하거나, 플레이 때 "카메라 없이 보기"를 쓰면 됩니다.';}};
-$('#hostMsg').oninput=()=>{S.gift.msg=$('#hostMsg').value.trim().slice(0,200);$('#msgCount').textContent=S.gift.msg.length+'/200';save();};
-$('#msgPreview').onclick=()=>{const b=$('#msgPrevBox');b.hidden=!b.hidden;$('#msgPrevOut').textContent=endNotes().map(n=>n[1]+chr10+n[0]).join(chr10+chr10)||'(모두 비어 있어요. 비워 두면 이 화면은 통째로 건너뛰어요.)';};
 $('#setupDone').onclick=()=>{S.step='s-hand';save();toHand();};
 // 아직 시작하지 않았다면 준비로 돌아갈 수 있다(입력·사진·체크는 그대로). 정답이 보이는 화면이라 두 번 눌러야 한다
 let backArm=0;$('#backSetup').onclick=()=>{if(S.startedAt)return;if(Date.now()-backArm>5000){backArm=Date.now();$('#backMsg').textContent='준비 화면에는 정답이 있어요. 호스트라면 한 번 더 눌러 주세요.';return;}backArm=0;$('#backMsg').textContent='';enter('s-setup');};
@@ -1075,7 +1088,7 @@ function toHand(){show('s-hand');$('#backSetup').hidden=!!S.startedAt;$('#backMs
   preload(FIRST,(n,t)=>{$('#loadMsg').textContent='목소리 불러오는 중… '+n+'/'+t;}).then(()=>{$('#loadMsg').textContent='준비됐어요.';$('#startPlay').disabled=false;preloadRest();});
   setTimeout(()=>{$('#startPlay').disabled=false;},12000);}
 const CLIPS=Object.keys(T).map(CL).concat(SFX_CLIPS);
-const FIRST=['o1','o2','o3','o3b','o4','o5','m1a','m1b','m1c'].map(CL).concat(['v8s_fridge']);
+const FIRST=['o1','o2','o3','o3c','o4','o5b','nm1','nm2','nm3','m1a','m1b','m1c'].map(CL).concat(['v8s_fridge']);
 let RESTING=false;
 async function preloadRest(){if(RESTING||S.muted)return;RESTING=true;const q=CLIPS.filter(id=>!BUF[id]);
   const worker=async()=>{while(q.length&&!S.muted){const id=q.shift();try{await loadClip(id);}catch(e){}}};
@@ -1086,18 +1099,34 @@ let goArm=0;$('#goSetup').onclick=()=>{if(!$('#resumeBtn').hidden&&Date.now()-go
 $('#startPlay').onclick=()=>{if(!once('start'))return;unlockAudio();S.startedAt=S.startedAt||Date.now();save();opening();timerStart();bgmStart();keepAwake();};
 async function opening(){
   show('s-open');$('#openNext').hidden=true;
-  const ok=await narrate($('#cap1'),[line('o1'),line('o2'),line('o3',{pause:500}),line('o3b')].concat(S.occasion?[line('oo')]:[],[line('o4'),line('o5')]),$('#mask1'));
+  const ok=await narrate($('#cap1'),[line('o1'),line('o2'),line('o3',{pause:500}),line('o3c'),line('o4'),line('o5b')],$('#mask1'));
   if(ok!==false&&S.step==='s-open')$('#openNext').hidden=false;
 }
-$('#openNext').onclick=()=>enter('s-door');
+$('#openNext').onclick=()=>enter(S.sign?'s-door':'s-name');
+/* ---------- 이름: 손가락으로 쓴 획을 그대로 걸어 두었다가, 자정에 쓴 순서대로 지운다 ---------- */
+const GUEST={w:300,h:120,s:[[88,18,72,48],[84,30,104,48],[84,54,84,68],[62,68,108,68],[66,80,66,100,106,100],[176,18,176,50,204,46],[224,14,224,58],[178,68,178,102,222,102,222,68,178,68]]};
+function signSVG(g){const b=document.createElementNS('http://www.w3.org/2000/svg','svg');b.setAttribute('viewBox','0 0 '+g.w+' '+g.h);b.setAttribute('role','img');b.setAttribute('aria-label','적어 준 이름');
+  g.s.forEach(p=>{const l=document.createElementNS('http://www.w3.org/2000/svg','polyline');const q=p.length>2?p:[p[0],p[1],p[0]+.1,p[1]];l.setAttribute('points',q.join(' '));l.setAttribute('pathLength','1');b.appendChild(l);});return b;}
+function plateTop(){const e=$('#plateName');const on=!!S.sign&&!S.nameGone&&PLAY.includes(S.step)&&S.step!=='s-name';e.hidden=!on;if(on&&!e.firstChild)e.appendChild(signSVG(S.sign));}
+let ink=[];
+function inkDraw(){const c=$('#nameCan'),x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.lineWidth=7;x.lineCap=x.lineJoin='round';x.strokeStyle='#3b2a10';ink.forEach(p=>{x.beginPath();x.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)x.lineTo(p[i],p[i+1]);if(p.length<3)x.lineTo(p[0]+.1,p[1]);x.stroke();});$('#nameOK').disabled=!ink.length;}
+async function nameScreen(){begin('s-name');ink=[];inkDraw();$('#nameBox').hidden=true;const tok=SCR;const ok=await narrate($('#capName'),[line('nm1')],$('#maskName'));if(ok!==false&&tok===SCR)$('#nameBox').hidden=false;}
+{const c=$('#nameCan');let on=false;const at=e=>{const r=c.getBoundingClientRect();return [Math.round((e.clientX-r.left)*c.width/(r.width||1)),Math.round((e.clientY-r.top)*c.height/(r.height||1))];};
+  c.addEventListener('pointerdown',e=>{e.preventDefault();on=true;try{c.setPointerCapture(e.pointerId);}catch(_){}ink.push(at(e));inkDraw();});
+  c.addEventListener('pointermove',e=>{if(!on)return;const p=ink[ink.length-1],q=at(e),n=p.length;if(Math.hypot(q[0]-p[n-2],q[1]-p[n-1])>4&&n<400){p.push(...q);inkDraw();}});
+  ['pointerup','pointercancel'].forEach(n=>c.addEventListener(n,()=>{on=false;}));}
+$('#nameClear').onclick=()=>{ink=[];inkDraw();};
+async function nameSet(g,k){if(!once('name'))return;S.sign=g;save();$('#nameBox').hidden=true;$('#plateName').textContent='';$('#plateName').appendChild(signSVG(g));$('#plateName').hidden=false;const tok=SCR;const ok=await narrate($('#capName'),[line(k,{pause:600})],$('#maskName'));if(ok===false||tok!==SCR)return;enter('s-door');}
+$('#nameOK').onclick=()=>{if(ink.length)nameSet({w:600,h:220,s:ink.slice(0,120)},'nm2');};
+$('#nameSkip').onclick=()=>nameSet(GUEST,'nm3');
 
 function enter(id){
   wireHints();
-  const F={'s-door':door,'s-fridge':fridge,'s-bath':bath,'s-hub':hub,'s-closet':closet,'s-window':windowRec,'s-bed':bed,'s-meta':meta,'s-plate':plate,'s-end':ending,'s-survey':survey,'s-open':opening,
+  const F={'s-door':door,'s-fridge':fridge,'s-bath':bath,'s-hub':hub,'s-closet':closet,'s-window':windowRec,'s-bed':bed,'s-meta':meta,'s-plate':plate,'s-end':ending,'s-survey':survey,'s-open':opening,'s-name':nameScreen,
     's-mem':()=>{if(S.pend&&MEM[S.pend])memory(S.pend);else enter(nextAfter());},'s-setup':()=>{show('s-setup');renderSetup();},'s-hand':toHand};
   (F[id]||(()=>show(id)))();
 }
-function nextAfter(){if(!S.mem.door)return 's-door';if(!S.mem.fridge)return 's-fridge';if(!S.mem.bath)return 's-bath';if(!['closet','window','bed'].every(k=>S.mem[k]))return 's-hub';if(!S.mem.meta)return 's-meta';return 's-plate';}
+function nextAfter(){if(!S.sign)return 's-name';if(!S.mem.door)return 's-door';if(!S.mem.fridge)return 's-fridge';if(!S.mem.bath)return 's-bath';if(!['closet','window','bed'].every(k=>S.mem[k]))return 's-hub';if(!S.mem.meta)return 's-meta';return 's-plate';}
 
 /* ---------- 기억 장면: 무엇을 재생 중이었는지 저장해 이어하기에서 다시 들려준다 ---------- */
 const voice=(k,x)=>playClip(CL(k),Object.assign({t:T[k]},moonOpt(),x||{}));
@@ -1113,19 +1142,15 @@ const playBathClue=clue([rp=>bathEcho(rp)],['e1']);
 const playClosetClue=clue([rp=>voice('cc',{rp})],['cc']);
 const playWindowClue=clue([rp=>voice('cw',{rp})],['cw']);
 const playBedClue=clue([rp=>voice('cb',{rp})],['cb']);
-// 호스트가 준비 때 적은 장면별 한 줄
-const HN=k=>{const t=(S.hostNotes||{})[k];if(!t)return [];S.hnShown=S.hnShown||[];if(!S.hnShown.includes(k))S.hnShown.push(k);const hi=Math.min(2,S.hnShown.indexOf(k));return [line(['hn','hn2','hn3'][hi],{pause:300}),{fn:async(box,my)=>{await typeLine(box,'“'+t+'” — 그 사람','hnote',my);await sleep(2500);}}];};
-// 상자에 대해 그 문이 하는 말: 음성 없이 카드로만 쌓인다(대사가 길어지지 않게)
-const SAY=k=>({fn:async(box,my)=>{const d=document.createElement('div');d.className='testi';d.textContent=TESTI[k];box.appendChild(d);await sleep(900);}});
-// 옷장 종이를 푼 사람에게만 펼쳐지는 날짜: 호스트가 준비 때 적은 그대로
-async function dayCard(box){const d=document.createElement('div');d.className='daycard';const b=document.createElement('b');b.textContent=firstDay();const l=document.createElement('small');l.textContent=dkLabel();d.append(b,l);await sleep(900);box.appendChild(d);await sleep(1800);}
+// 세 문 가운데 처음 하나를 풀었을 때 한 번만: 아래쪽 무늬는 나중에 쓴다
+const KEEP=()=>{const n=['closet','window','bed'].filter(k=>S.mem[k]).length;return n===1?[line('kp1')]:[];};
 const MEM={
   door:{lines:()=>[line('m1a',{pause:500}),line('m1b'),line('m1c')],next:'s-fridge',extra:b=>replayBtn(b,'▶ 수수께끼 다시 듣기',playFridgeClue)},
-  fridge:{lines:()=>[{sfx:'[냉장고 문 … 웅—]',play:async()=>{await Promise.race([real('fridge'),sleep(9500)]);await sleep(300);}},line('m2b',{pause:700}),line('m2c'),{fn:async(box,my)=>{await Promise.all([typeLine(box,T.e1,null,my),bathEcho()]);}}],next:'s-bath',extra:b=>replayBtn(b,'▶ 수수께끼 다시 듣기',playBathClue)},
-  bath:{lines:()=>[{sfx:'[똑… 똑…]',play:async()=>{await Promise.race([real('drip'),sleep(7500)]);await sleep(200);}},line('m3a',{pause:2000}),line('m3b',{pause:2000})],next:'s-hub'},
-  window:{lines:()=>[line('mwa',{pause:500}),line('mwb'),...HN('window'),SAY('window')],next:()=>allScenes()?'s-meta':'s-hub'},
-  closet:{lines:()=>[{sfx:'[옷장 문 … 옷걸이]',play:()=>real('closet')},line('mcn',{pause:1200}),{fn:async(box)=>{await dayCard(box);}},line('mck_'+(S.dateKind||'first'),{pause:900}),{fn:async(box,my)=>{if(S.realDay){await typeLine(box,'“'+S.realDay+'” — 그 사람','hnote',my);await sleep(2500);}}},...HN('closet'),SAY('closet')],next:()=>allScenes()?'s-meta':'s-hub'},
-  bed:{lines:()=>[{sfx:'[이불 … 사락]',play:async()=>{await Promise.race([real('bed'),sleep(6500)]);await sleep(200);}},line('mba'),{sfx:'[♪ 도 도 솔 솔 라 라 솔]',play:async()=>{TUNE.forEach((t,j)=>vt(()=>pianoNote(PIANO[t][1]),j*420));await sleep(3600);}},line('mbb'),...HN('bed'),SAY('bed')],next:()=>allScenes()?'s-meta':'s-hub'},
+  fridge:{lines:()=>[{sfx:'[냉장고 문 … 웅—]',play:async()=>{await Promise.race([real('fridge'),sleep(9500)]);await sleep(300);}},line('m2h',{pause:900}),line('m2c'),{fn:async(box,my)=>{await Promise.all([typeLine(box,T.e1,null,my),bathEcho()]);}}],next:'s-bath',extra:b=>replayBtn(b,'▶ 수수께끼 다시 듣기',playBathClue)},
+  bath:{lines:()=>[{sfx:'[똑… 똑…]',play:async()=>{await Promise.race([real('drip'),sleep(7500)]);await sleep(200);}},line('m3n',{pause:2000}),line('m3k',{pause:1500})],next:'s-hub'},
+  window:{lines:()=>[line('mw4',{pause:700}),...KEEP()],next:()=>allScenes()?'s-meta':'s-hub'},
+  closet:{lines:()=>[{sfx:'[옷장 문 … 옷걸이]',play:()=>real('closet')},line('mc4',{pause:700}),...KEEP()],next:()=>allScenes()?'s-meta':'s-hub'},
+  bed:{lines:()=>[{sfx:'[이불 … 사락]',play:async()=>{await Promise.race([real('bed'),sleep(6500)]);await sleep(200);}},line('mba'),{sfx:'[♪ 도 도 솔 솔 라 라 솔]',play:async()=>{TUNE.forEach((t,j)=>vt(()=>pianoNote(PIANO[t][1]),j*420));await sleep(3600);}},line('mb4',{pause:700}),...KEEP()],next:()=>allScenes()?'s-meta':'s-hub'},
 };
 function allScenes(){return ['closet','window','bed'].every(k=>S.mem[k]);}
 async function memory(key){
@@ -1141,7 +1166,7 @@ function replayBtn(box,label,fn){const b=document.createElement('button');b.type
 
 /* ---------- 기억 1: 현관 도어락 (문패의 눈 = 손의 온기) ---------- */
 let kpIn=[];
-function door(){begin('s-door');kpIn=[];buildKp();renderKp();$('#doorMsg').textContent='';}
+function door(){begin('s-door');phase('door');kpIn=[];buildKp();renderKp();$('#doorMsg').textContent='';}
 function buildKp(){const box=$('#kp');box.textContent='';['1','2','3','4','5','6','7','8','9','지움','0','확인'].forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent=k;b.onclick=()=>kpPress(k);box.appendChild(b);});}
 function renderKp(){$('#kpDisp').textContent=[0,1,2,3].map(i=>kpIn[i]!=null?'•':'_').join(' ');}
 function kpPress(k){if(S.mem.door||BUSY.door)return;if(lockedMsg('door','#doorMsg'))return;if(k==='지움'){kpIn=[];renderKp();return;}if(k==='확인'){doorCheck();return;}if(kpIn.length<4){kpIn.push(+k);sfx.beep();renderKp();}if(kpIn.length===4)doorCheck();}
@@ -1150,7 +1175,7 @@ function doorCheck(){if(kpIn.length<4||S.mem.door||!once('door'))return;const ok
   sfx.unlock();done('door');later(1100,()=>memory('door'));}
 
 /* ---------- 기억 2: 냉장고 · 반으로 접어 빛에 비추기 ---------- */
-function fridge(){begin('s-fridge');$('#fridgeMsg').textContent='';$('#fridgeA').value='';}
+function fridge(){begin('s-fridge');phase('fridge');$('#fridgeMsg').textContent='';$('#fridgeA').value='';}
 $('#replayFridge').onclick=playFridgeClue;
 $('#fridgeGo').onclick=()=>{if(S.mem.fridge||lockedMsg('fridge','#fridgeMsg'))return;const v=norm($('#fridgeA').value);if(!v)return;
   const c=core(v);
@@ -1161,8 +1186,8 @@ $('#fridgeGo').onclick=()=>{if(S.mem.fridge||lockedMsg('fridge','#fridgeMsg'))re
 $('#fridgeA').onkeydown=e=>{if(e.key==='Enter')$('#fridgeGo').click();};
 
 /* ---------- 기억 3: 욕실 · 거울 김 + 잠긴 화면 (중간 반전) ---------- */
-function bath(){begin('s-bath');$('#bathRiddle').textContent='"'+T.e1+'"';$('#bathMsg').textContent='';$('#bathA').value='';const bp=$('#bathPat');bp.hidden=true;$('#bathNoMirror').hidden=!S.mirrorOK;bp.querySelector('.pat').innerHTML=PATTERN_SVG;
-  $('#bathMirror').hidden=!!S.mirrorOK;$('#mir').classList.toggle('fog',!!S.fogged);$('#mir').querySelector('.pat').innerHTML=S.fogged?PATTERN_SVG:'';$('#mirMsg').textContent='';}
+function bath(){begin('s-bath');phase('bath');$('#bathRiddle').textContent='"'+T.e1+'"';$('#bathMsg').textContent='';$('#bathA').value='';const bp=$('#bathPat');bp.hidden=true;$('#bathNoMirror').hidden=!S.mirrorOK||!S.got.bath;bp.querySelector('.pat').innerHTML=PATTERN_SVG;
+  $('#bathMirror').hidden=!!S.mirrorOK||!S.got.bath;$('#mir').classList.toggle('fog',!!S.fogged);$('#mir').querySelector('.pat').innerHTML=S.fogged?PATTERN_SVG:'';$('#mirMsg').textContent='';}
 // 앱 그림을 고른 집: 화면 속 거울도 종이의 말대로 해야 선이 드러난다(버튼 하나로 답을 주지 않는다)
 $('#mirCold').onclick=()=>{$('#mirMsg').textContent='찬물이 흘러요. 거울은 그대로예요.';};
 $('#mirDark').onclick=()=>{$('#mirMsg').textContent='어두워졌다가, 다시 켜졌어요. 거울은 그대로예요.';};
@@ -1171,37 +1196,39 @@ $('#bathNoMirror').onclick=()=>{$('#bathPat').hidden=false;$('#bathNoMirror').hi
 $('#replayBath').onclick=playBathClue;
 $('#bathGo').onclick=()=>{if(S.mem.bath||lockedMsg('bath','#bathMsg'))return;const v=norm($('#bathA').value);if(!v)return;
   const c=core(v);
+  // 화면 거울 집: 거울을 보기 전에는 맞다 틀리다를 말하지 않는다(짐작 방지)
+  if(!S.mirrorOK&&!S.fogged){soft('#bathMsg','쪽지에 거울 이야기가 있던데요. 거울한테 먼저 물어봐 주세요.');return;}
+  if(c.includes('또들려')||c==='들려줄게'){soft('#bathMsg','그 말은, 아직 넣어 두세요. 나중에 제가 물어볼게요.');return;}
   if(c==='밤막지마'||c==='밤마지막'){soft('#bathMsg','글자는 맞았어요. 동그라미(시작)부터 선을 따라 읽어 보세요.');return;}
   if(!['마지막밤','마지막의밤'].includes(c)){
     if(c==='마지막'){soft('#bathMsg','거의 왔어요. 선이 멈춘 글자를 다시 봐 주세요.');return;}
     if(c==='밤'){soft('#bathMsg','"밤"은 맞아요. 선이 지나는 글자를 처음부터 이어 읽어 보세요.');return;}
-    if(wrong('bath','#bathMsg','#bathA',v)&&['마지막날','마지막말','마지막달'].includes(c))$('#bathMsg').textContent='말은 돼요. 그런데 거울의 선도 거기서 끝났나요?';return;}
+    if(wrong('bath','#bathMsg','#bathA',v)&&['마지막줄','마지막날','마지막게'].includes(c))$('#bathMsg').textContent='말은 돼요. 그런데 거울의 선도 거기서 끝났나요?';return;}
   if(!once('bath'))return;blurInputs();sfx.unlock();done('bath');later(700,()=>memory('bath'));};
 $('#bathA').onkeydown=e=>{if(e.key==='Enter')$('#bathGo').click();};
 
 /* ---------- 남은 세 장면 (순서 자유) · 장면마다 위치 힌트를 바로 열 수 있다 ---------- */
 const BR=[
-  {k:'closet',id:'s-closet',title:'어깨만 걸린 문',clue:'"'+T.cc+'"',replay:playClosetClue,rl:'▶ 문패의 말 듣기'},
-  {k:'window',id:'s-window',title:'햇살이 먼저 드나드는 문',clue:'"'+T.cw+'"',replay:playWindowClue,rl:'▶ 문패의 말 듣기'},
-  {k:'bed',id:'s-bed',title:'문고리 없는 문',clue:'"'+T.cb+'"',replay:playBedClue,rl:'▶ 문패의 말 듣기'},
+  {k:'closet',id:'s-closet',title:'어깨만 걸린 문',sym:'▲',clue:'"'+T.cc+'"',replay:playClosetClue,rl:'▶ 문패의 말 듣기'},
+  {k:'window',id:'s-window',title:'햇살이 먼저 드나드는 문',sym:'✦',clue:'"'+T.cw+'"',replay:playWindowClue,rl:'▶ 문패의 말 듣기'},
+  {k:'bed',id:'s-bed',title:'문고리 없는 문',sym:'✿',clue:'"'+T.cb+'"',replay:playBedClue,rl:'▶ 문패의 말 듣기'},
 ];
-const ANSTXT={window:()=>'네 시 이십 분',closet:()=>'첫 단추 · '+firstDay()+', '+dkLabel(),bed:()=>'도 도 솔 솔 라 라 솔'};
+const ANSTXT={window:()=>'네 시 이십 분',closet:()=>'첫 단추',bed:()=>'도 도 솔 솔 라 라 솔'};
 async function hub(){
   if(S.pend&&MEM[S.pend]){memory(S.pend);return;}
   if(allScenes()){enter('s-meta');return;}
-  begin('s-hub');const tok=SCR;const box=$('#branches');box.textContent='';
+  ['closet','window','bed'].forEach(k=>{if(!S.t0['s-'+k])S.t0['s-'+k]=Date.now();});begin('s-hub');const tok=SCR;const box=$('#branches');box.textContent='';
   const cards=()=>{BR.forEach(b=>{const d=document.createElement('div');d.className='br'+(S.mem[b.k]?' done':'');
     const h=document.createElement('h3');h.textContent=(S.mem[b.k]?'✓ ':'')+b.title;
     const p=document.createElement('p');p.className='small';p.textContent=S.mem[b.k]?'찾은 말: '+ANSTXT[b.k]():b.clue;
     d.append(h,p);
-    if(S.mem[b.k]){const q=document.createElement('p');q.className='testi';q.textContent=TESTI[b.k];d.appendChild(q);}
-    else{const r=document.createElement('div');r.className='row';replayBtn(r,b.rl,b.replay);
-      const go=document.createElement('button');go.type='button';go.className='btn small';go.textContent='이 종이 풀기';go.onclick=()=>enter(b.id);r.appendChild(go);
-      d.append(r,hintBlock(b.k));}
+    if(!S.mem[b.k]){const r=document.createElement('div');r.className='row';if(!S.got[b.k])replayBtn(r,b.rl,b.replay);
+      const go=document.createElement('button');go.type='button';go.className='btn small';go.textContent=S.got[b.k]?'이어서 풀기 '+b.sym:'종이를 찾았어요';go.onclick=()=>{gotIt(b.k);enter(b.id);};r.appendChild(go);
+      d.appendChild(r);if(!S.got[b.k])d.appendChild(hintBlock(b.k));}
     box.appendChild(d);});};
   $('#hubNote').hidden=true;
-  if(!S.hubIntro){const ok=await narrate($('#capHub'),[line('g1',{pause:1200}),line('m3d'),line('m3e')]);if(ok===false||tok!==SCR)return;S.hubIntro=true;save();}
-  else $('#capHub').textContent='▣ 문패: '+T.m3e;
+  if(!S.hubIntro){const ok=await narrate($('#capHub'),[line('h1',{pause:1800}),line('h2')]);if(ok===false||tok!==SCR)return;S.hubIntro=true;save();}
+  else $('#capHub').textContent='';
   $('#hubNote').hidden=false;cards();
 }
 document.querySelectorAll('.back').forEach(b=>b.onclick=()=>{if(S.pend&&MEM[S.pend]){memory(S.pend);return;}enter('s-hub');});
@@ -1209,17 +1236,15 @@ function sceneDone(k){done(k);if(!S.found.includes(k))S.found.push(k);save();lat
 
 let wnGet=null;
 function closet(){begin('s-closet');$('#clA').value='';$('#clMsg').textContent='';}
-$('#replayCloset').onclick=playClosetClue;
 // 이름표 여덟 글자로 만들어지는 그럴듯한 말. 모두 오답으로 센다
 const TAGS='첫겨단울눈추옷길',TAGWORD=['겨울','겨울옷','첫겨울','첫눈','눈길','단추','겨울눈','겨울길','첫길','첫옷','옷단추'];
 $('#clGo').onclick=()=>{if(S.mem.closet||lockedMsg('closet','#clMsg'))return;const v=norm($('#clA').value);if(!v)return;const c=core(v);
   if(!['첫단추'].includes(c)){const has=[...ANS.closet].every(x=>c.includes(x)),tag=[...c].every(x=>TAGS.includes(x));
-    const t=has&&tag&&c.length===3?'글자는 맞았어요. 걸린 순서대로 읽어 보세요.':has&&tag?'어딘가에 맡기는 옷이 아직 끼어 있어요. 쪽지의 세 가지를 다시 대 보세요.':TAGWORD.includes(c)?'말은 되네요. 그런데 쪽지의 세 가지를, 여덟 벌에 다 대 봤나요?':'';
+    const t=c==='단추'?'맨 위에 걸린 옷도, 다시 봐 주세요.':has&&tag&&c.length===3?'글자는 맞았어요. 걸린 순서대로 읽어 보세요.':has&&tag?'어딘가에 맡기는 옷이 아직 끼어 있어요. 쪽지의 세 가지를 다시 대 보세요.':TAGWORD.includes(c)?'말은 되네요. 그런데 쪽지의 세 가지를, 여덟 벌에 다 대 봤나요?':'';
     if(wrong('closet','#clMsg','#clA',v)&&t)$('#clMsg').textContent=t;return;}
   if(!once('closet'))return;blurInputs();sfx.unlock();sceneDone('closet');};
 $('#clA').onkeydown=e=>{if(e.key==='Enter')$('#clGo').click();};
 function windowRec(){begin('s-window');wnGet=makeDials('#wnDials',3);$('#wnMsg').textContent='';}
-$('#replayWindow').onclick=playWindowClue;
 $('#wnGo').onclick=()=>{if(S.mem.window||lockedMsg('window','#wnMsg'))return;{const v=wnGet();if(v!==ANS.window){if(v.split('').sort().join('')===ANS.window.split('').sort().join('')){soft('#wnMsg','세 숫자는 맞았어요. 접은 띠를 왼쪽부터 읽어 보세요.');return;}wrong('window','#wnMsg','#wnDials',v);return;}}
   if(!once('window'))return;sfx.unlock();sceneDone('window');};
 
@@ -1229,7 +1254,6 @@ function bed(){begin('s-bed');played=[];renderPiano();$('#bdMsg').textContent=''
   const box=$('#piano');box.textContent='';PIANO.forEach(([n],i)=>{const b=document.createElement('button');b.type='button';const s1=document.createElement('span');s1.textContent=n;const s2=document.createElement('small');s2.textContent=i+1;b.append(s1,s2);
     let lastPD=0;b.addEventListener('pointerdown',e=>{e.preventDefault();lastPD=Date.now();press(i);});
     b.addEventListener('click',()=>{if(Date.now()-lastPD>600)press(i);});box.appendChild(b);});}
-$('#replayBed').onclick=playBedClue;
 function renderPiano(){const s=played.slice(-7).map(i=>PIANO[i][0]);while(s.length<7)s.push('·');$('#pianoDisp').textContent=s.join(' ');}
 const onTune=a=>[2,3,4,5,6].some(n=>a.length>=n&&a.slice(-n).every((v,j)=>v===TUNE[j]));
 function press(i){if(S.mem.bed||BUSY.bed)return;pianoNote(PIANO[i][1]);played.push(i);if(played.length>21)played=played.slice(-7);renderPiano();
@@ -1237,52 +1261,34 @@ function press(i){if(S.mem.bed||BUSY.bed)return;pianoNote(PIANO[i][1]);played.pu
   if(last.length===7&&last.every((v,j)=>v===TUNE[j])){if(!once('bed'))return;$('#bdMsg').textContent='';sfx.unlock();sceneDone('bed');}
   else if(played.length%7===0&&!onTune(played))$('#bdMsg').textContent='그 노래가 아닌 것 같아요. 처음부터 다시 쳐 보세요.';else $('#bdMsg').textContent='';}
 
-/* ---------- 상자 ✕: 세 문의 말을 겹쳐 앉는 자리를 찾고(①), 노래로 잠근 번호를 연다(②) ---------- */
+/* ---------- 상자 ✕: 세 종이의 아래쪽 무늬를 포개 번호와 자리를 함께 읽는다 ---------- */
 let mtGet=null;
 async function meta(){
-  begin('s-meta');const tok=SCR;const phys=S.lockMode==='phys';
-  const list=$('#memList');list.textContent='';
-  ['window','closet','bed'].forEach(k=>{const p=document.createElement('p');p.className='testi';p.textContent=TESTI[k];list.appendChild(p);});
-  $('#pouchOpened').textContent=phys?'자물쇠가 열렸어요':'봉투를 열었어요';mtGet=makeDials('#mtDials',3);$('#mtMsg').textContent='';$('#boxPiano').hidden=true;$('#boxPianoBtn').hidden=false;
-  metaStage();
-  if(S.metaCode){metaOpen(false);return;}
-  if(S.boxFound){$('#capMeta').textContent='▣ 문패: '+T.mt2;return;}
-  if(!S.metaIntro){const ok=await narrate($('#capMeta'),[line('mt1')]);if(ok!==false&&tok===SCR){S.metaIntro=true;save();}}
-  else $('#capMeta').textContent='▣ 문패: '+T.mt1;
+  begin('s-meta');const tok=SCR;mtGet=makeDials('#mtDials',3);$('#mtMsg').textContent='';metaStage();
+  if(S.metaCode){$('#capMeta').textContent='▣ 문패: '+T.bx2;return;}
+  if(!S.metaIntro){const ok=await narrate($('#capMeta'),[line('bx1')]);if(ok!==false&&tok===SCR){S.metaIntro=true;save();}}
+  else $('#capMeta').textContent='▣ 문패: '+T.bx1;
 }
-function metaStage(){const phys=S.lockMode==='phys';$('#boxFind').hidden=!!S.boxFound;$('#metaApp').hidden=!S.boxFound;
-  const dial=!phys||S.lockCheck;$('#mtDials').hidden=!dial;$('#mtGo').hidden=!dial;$('#pouchOpened').hidden=!phys;$('#lockStuck').hidden=!phys||!!S.lockCheck;
-  $('#mtLead').textContent=phys?'자물쇠의 세 자리를 맞춰 보세요. 열리면 아래 버튼을 눌러 주세요.':'세 자리를 넣어 보세요. 맞으면 봉투를 열어도 돼요.';}
-$('#boxFoundBtn').onclick=async()=>{if(S.boxFound)return;S.boxFound=true;save();metaStage();wireHints();await narrate($('#capMeta'),[line('mt2')]);};
-// 건반을 다시 볼 수만 있게 한다(정답 음을 들려주지 않는다)
-$('#boxPianoBtn').onclick=()=>{const p=$('#boxPiano');p.hidden=false;$('#boxPianoBtn').hidden=true;buildPiano(p,i=>pianoNote(PIANO[i][1]));};
+function metaStage(){const phys=S.lockMode==='phys';$('#boxSolve').hidden=!!S.metaCode;$('#boxFind').hidden=!S.metaCode;$('#pouchEarly').hidden=!phys;
+  $('#boxSeat').textContent='"'+boxRiddle()+'"';$('#mtLead').textContent=phys?'자물쇠 번호도 그 세 자리예요. 번호는 맞으니, 안 열리면 호스트에게 열어 달라고 하세요.':'찾으면 열어도 돼요.';wireHints();}
 function buildPiano(box,onPress){box.textContent='';PIANO.forEach(([n],i)=>{const b=document.createElement('button');b.type='button';const s1=document.createElement('span');s1.textContent=n;const s2=document.createElement('small');s2.textContent=i+1;b.append(s1,s2);b.onclick=()=>onPress(i);box.appendChild(b);});}
-async function metaOpen(say){const tok=SCR;$('#mtGo').hidden=true;$('#mtDials').hidden=true;$('#lockStuck').hidden=true;
-  if(say){const ok=await narrate($('#capMeta'),[line('mo',{pause:600})]);if(ok===false||tok!==SCR)return;}else $('#capMeta').textContent='▣ 문패: '+T.mo;
-  $('#mtMsg').textContent=S.lockMode==='phys'?'번호는 맞아요. 그래도 안 열리면 자물쇠가 다른 번호로 맞춰진 거예요. 호스트에게 열어 달라고 하세요.':'열렸어요. 이제 봉투 ✕를 여세요.';$('#pouchOpened').hidden=false;}
-$('#mtGo').onclick=()=>{if(S.mem.meta||lockedMsg('meta','#mtMsg'))return;const v=mtGet();
-  if(v!==BOXNUM){if(v==='567'){soft('#mtMsg','양 목의 번호는 세는 차례였어요. 이번에는 건반이에요.');return;}
-    if(v.split('').sort().join('')===BOXNUM.split('').sort().join('')){soft('#mtMsg','숫자는 맞았어요. 노래 순서대로 넣어 보세요.');return;}wrong('meta','#mtMsg','#mtDials',v);return;}
-  if(!once('meta'))return;sfx.unlock();S.metaCode=true;save();metaOpen(true);};
-$('#lockStuck').onclick=()=>{S.lockCheck=true;save();metaStage();$('#mtMsg').textContent='찾은 번호를 여기에 넣어 보세요. 맞는지 문패가 봐 줄게요.';};
-$('#pouchOpened').onclick=async()=>{if(S.mem.meta||BUSY.pouch)return;
-  if(!S.metaCode){if(S.lockMode!=='phys'||!S.boxFound)return;BUSY.pouch=true;sfx.unlock();S.metaCode=true;save();$('#pouchOpened').hidden=true;$('#lockStuck').hidden=true;const tok=SCR;
-    const ok=await narrate($('#capMeta'),[line('mo',{pause:600})]);BUSY.pouch=false;if(tok!==SCR)return;if(ok===false){$('#pouchOpened').hidden=false;return;}}
-  if(!once('pouch'))return;done('meta');enter('s-plate');};
+$('#mtGo').onclick=async()=>{if(S.mem.meta||S.metaCode||lockedMsg('meta','#mtMsg'))return;const v=mtGet();
+  if(v!==BOXNUM){if(v==='420'){soft('#mtMsg','그건 창문한테 들은 말이에요. 이번엔, 세 장이 같이 들고 있어요.');return;}
+    if(v.split('').sort().join('')===BOXNUM.split('').sort().join('')){soft('#mtMsg','숫자는 맞았어요. 왼쪽부터 차례로 읽어 보세요.');return;}
+    if(wrong('meta','#mtMsg','#mtDials',v))$('#mtMsg').textContent='그 번호는 아니래요. 세 장이 다 모였나요?';return;}
+  if(!once('meta'))return;sfx.unlock();S.metaCode=true;save();metaStage();await narrate($('#capMeta'),[line('bx2')]);};
+const boxOpened=()=>{if(S.mem.meta||!once('pouch'))return;sfx.unlock();S.metaCode=true;done('meta');enter('s-plate');};
+$('#pouchOpened').onclick=$('#pouchEarly').onclick=boxOpened;
 
-/* ---------- 문패 카드 → (숨긴) 선물 ---------- */
+/* ---------- 상자 속 편지 → 문패 카드 → (숨긴) 선물 ---------- */
 async function plate(){
-  begin('s-plate');$('#giftBox').hidden=true;$('#giftWait').hidden=true;$('#plateEye').hidden=true;$('#plateGo').hidden=true;
-  if(S.plateSeen){plateReveal();return;}
-  const tok=SCR;const ok=await narrate($('#capPlate'),(S.boxNote?[line('pn',{pause:300}),{fn:box=>waitTap(box,'[천천히 읽어 주세요]','다 읽었어요')}]:[]).concat([line('po1')]),$('#maskPlate'));
-  if(tok===SCR)$('#plateEye').hidden=false;
-}
-function plateSeenNow(){if(S.plateSeen||!S.mem.meta||S.step!=='s-plate')return;S.plateSeen=true;save();const t=eyeToken;setTimeout(()=>{if(S.step!=='s-plate')return;if(t===eyeToken)closeEye();plateReveal();},2600);}
-async function plateReveal(){
-  if(!once('reveal'))return;show('s-plate');const tok=SCR;$('#plateEye').hidden=true;
-  if(!S.plateDone){const L=[line(S.timedOut?'pl2t':'pl2',{pause:700})];if(S.gift.on){L.push(line('pl3'));if(getImg('gift'))L.push(line('pl3b'));}
+  begin('s-plate');['#giftBox','#giftWait','#plateGo','#letterWords','#plateHint'].forEach(x=>{$(x).hidden=true;});const tok=SCR;
+  if(!S.letterRead){$('#letterWords').hidden=false;$('#plateHint').hidden=false;
+    const ok=await narrate($('#capPlate'),[line('bx3',{pause:500}),line('pn2',{pause:300}),{fn:box=>waitTap(box,'[편지를 천천히 읽어 주세요]','다 읽었어요')}],$('#maskPlate'));
+    if(ok===false||tok!==SCR)return;S.letterRead=true;save();$('#letterWords').hidden=true;$('#plateHint').hidden=true;}
+  if(!S.plateDone){const L=[line('pn3',{pause:1500}),line('pl4',{pause:500})];if(S.gift.on){L.push(line('pl3'));if(getImg('gift'))L.push(line('pl3b'));}
     const ok=await narrate($('#capPlate'),L,$('#maskPlate'));if(ok===false||tok!==SCR)return;S.plateDone=true;save();}
-  else $('#capPlate').textContent='▣ 문패: '+(S.gift.on?T.pl3:S.timedOut?T.pl2t:T.pl2);
+  else $('#capPlate').textContent='▣ 문패: '+(S.gift.on?T.pl3:T.pl4);
   if(S.gift.on){if(S.giftOpen){$('#giftWait').hidden=false;}else{$('#giftBox').hidden=false;drawGift();}}else{$('#plateGo').hidden=false;}
 }
 $('#plateGo').onclick=()=>{if(once('found'))finale();};
@@ -1295,80 +1301,82 @@ $('#giftFound').onclick=()=>{$('#giftBox').hidden=true;$('#giftWait').hidden=fal
 $('#giftBack').onclick=()=>{if(!once('found'))return;S.giftBack=true;finale();};
 function finale(){S.mem.gift=true;save();enter('s-end');}
 
-/* ---------- 엔딩: 상실 → 노래 → 다시 들려주기 → 그 사람의 글 → 이름 ---------- */
-const endNotes=()=>[[S.occasion,'오늘 밤인 이유'],[S.gift.msg,'남긴 말']].filter(n=>n[0]);
+/* ---------- 엔딩: 이름이 지워짐 → 노래(그 사람이 뒤를 잇는다) → 편지 한 줄 → 또 들려줄게 → 이름 ---------- */
 async function ending(){
   begin('s-end');timerStop();keepAwake();unrest();if(!S.endedAt){S.endedAt=Date.now();save();}
-  ['#toSurvey','#endGive','#endCards','#notesBox','#endLast','#endEye','#stats'].forEach(s=>{$(s).hidden=true;});
+  ['#toSurvey','#endGive','#endCards','#endLast','#endPlate'].forEach(s=>{$(s).hidden=true;});
   const tok=SCR;const tm=$('#timer');tm.hidden=false;const past=S.timedOut||S.midnight;if(past){tm.textContent='00:00';tm.classList.add('warn');}
   const sayIn=async(box,k,my)=>{await Promise.all([typeLine(box,T[k],null,my),playClip(CL(k),Object.assign({t:T[k]},moonOpt()))]);};
+  const byDoor=S.hostAppear==='door';
   if(!S.midnight){
-    if(S.hostAppear==='door'&&!S.gapDone){await hostGap($('#capEnd'),tok);if(tok!==SCR)return;S.gapDone=true;save();}
-    const ok=await narrate($('#capEnd'),[line('f1',{pause:500})].concat(S.timedOut?[]:[line('f2',{pause:600})]),$('#maskEnd'));
+    if(byDoor&&!S.gapDone){await hostGap($('#capEnd'),tok);if(tok!==SCR)return;S.gapDone=true;save();}
+    const ok=await narrate($('#capEnd'),[line('f1b',{pause:500})].concat(S.timedOut?[]:[line('f2b',{pause:600})]),$('#maskEnd'));
     if(ok===false||tok!==SCR)return;
     if(!S.timedOut)tm.classList.remove('warn');
     S.realMid=await waitMidnight($('#capEnd'),tok);if(tok!==SCR)return;
     tm.textContent='00:00';tm.classList.add('warn');S.midnight=true;save();
   }
-  bgmStop();await sleep(1500);if(tok!==SCR)return;
+  bgmStop();await sleep(1200);if(tok!==SCR)return;
+  const second=(box,my)=>endNext(box,my,sayIn);
   const L=[];
-  if(!S.endGiven)L.push(line(S.realMid?'f2m':'f2n',{pause:2200}),line('fx1',{pause:2600}),{fn:(box)=>endGive(box)});
-  if(!S.endTold)L.push(line('fx2',{pause:500}),
-    {sfx:'[♪ 파 파 미 미 레 레 도]',play:async()=>{TUNE2.forEach((t,j)=>vt(()=>{if(tok===SCR)pianoNote(PIANO[t][1]);},j*460));await sleep(4000);}},
-    line('ra0',{pause:200}),{fn:(box,my)=>endCards(box,my,sayIn)});
-  L.push(line('f3',{pause:1800}));
-  // 그 사람이 가리지 않고 적은 글: 하나도 없으면 통째로 건너뛴다
-  const notes=endNotes();
-  if(notes.length)L.push(line('f5r',{pause:300}),{fn:async(box)=>{const nb=$('#notesBox');nb.textContent='';notes.forEach(([t,l])=>{const a=document.createElement('span');a.className='label';a.textContent=l;const p=document.createElement('p');p.className='handw';p.textContent=t;nb.append(a,p);});nb.hidden=false;await sleep(1500);if(tok!==SCR)return;await waitTap(box,'[천천히 읽어 주세요]','다 읽었어요');}});
-  if(S.letter)L.push(line('fl',{pause:1200}));
-  L.push(line('fk',{pause:300}),{fn:async(box)=>{await waitTap(box,'[여럿이면 이름을 다 적어 주세요 · 그 사람과 같이 붙여도 좋아요]','붙였어요');if(tok!==SCR)return;S.nameFilled=true;save();tone(1320,.8,{gain:.07});}},line('fn',{pause:900}));
-  // 문으로 들어올 때: 이름 카드를 붙인 뒤 한 걸음 물러나고, 노래가 신호. 앱은 도어락 소리를 흉내 내지 않고, fh는 플레이어가 문이 열렸다고 누른 뒤에만.
-  if(S.hostAppear==='door')L.push({fn:async(box)=>{if(tok!==SCR)return;S.hostCame=await doorSignal(box);save();}},
-    {fn:async(box,my)=>{const k=S.hostCame?'fh':null;if(!k||tok!==SCR)return;await sayIn(box,k,my);}});
+  if(!S.endGiven)L.push(line(S.realMid?'f2m':'f2n',{pause:900}),{fn:()=>eraseName(tok)},line('fx1',{pause:2200}),{fn:(box)=>endGive(box)});
+  if(!S.songDone)L.push(line('fq',{pause:300}),byDoor?line('fd1',{pause:900}):{fn:second});
+  if(!S.endTold)L.push(line('ra1',{pause:200}),{fn:(box,my)=>endRead(box,my,sayIn)});
+  L.push(line('f3',{pause:1500}),line('fk2',{pause:300}),{fn:async(box)=>{const h=setTimeout(()=>{if(tok===SCR)typeLine(box,'[상자에 있던 문패 카드에 펜으로 이름을 적어, 현관 안쪽에 붙여 주세요 · 여럿이면 다 적어도 좋아요]','sfx');},window.__FAST?0:20000);await waitTap(box,'[♪]','붙였어요',true);clearTimeout(h);if(tok!==SCR)return;S.nameFilled=true;save();tone(1320,.8,{gain:.07});}});
+  // 문으로 들어올 때: 이름 카드를 붙인 뒤 노래가 신호. 들어온 사람이 비워 둔 뒷소절을 친다. 앱은 도어락 소리를 흉내 내지 않는다
+  if(byDoor&&!S.songDone)L.push({fn:async(box)=>{if(tok!==SCR)return;S.hostCame=await doorSignal(box);save();}},
+    {fn:async(box,my)=>{const k=S.hostCame?'fh2':null;if(!k||tok!==SCR)return;await sayIn(box,k,my);if(tok===SCR)await second(box,my);}});
+  L.push(line('fn2',{pause:900}));
   const ok=await narrate($('#capEnd'),L,$('#maskEnd'));
   if(ok===false||tok!==SCR)return;
-  $('#endLast').hidden=false;$('#endMore').hidden=false;
-  const used=S.startedAt?Math.round((S.endedAt-S.startedAt-(S.restMs||0))/60000):null;const hints=Object.values(S.hints).reduce((a,b)=>a+b,0);
-  $('#stats').textContent=(used!=null?'걸린 시간 '+used+'분 · ':'')+'힌트 '+hints+'번'+(S.timedOut?' · 자정을 넘겼어요':'');
+  $('#endLast').hidden=false;$('#toSurvey').hidden=false;
 }
-// 마지막 화면은 한 줄만 남긴다. 기록과 소감은 눌러야 나온다
-$('#endMore').onclick=()=>{$('#endMore').hidden=true;['#stats','#endEye','#toSurvey'].forEach(x=>{$(x).hidden=false;});};
+// 이름이 쓴 순서대로 지워진다. 다 지워진 뒤 3초는 아무 소리도 글도 없다
+async function eraseName(tok){const P=$('#endPlate');if(S.nameGone||!S.sign)return;P.textContent='';const v=signSVG(S.sign);P.appendChild(v);P.hidden=false;await sleep(1400);
+  const l=[...v.querySelectorAll('polyline')],gap=Math.max(120,Math.min(600,4200/l.length));for(const p of l){if(tok!==SCR)return;p.classList.add('gone');await sleep(gap);}
+  if(tok!==SCR)return;S.nameGone=true;save();await sleep(3200);P.hidden=true;}
 // 자정: 실제 시계를 따르거나 직접 넘긴다. 자정이 정말 지났으면 true.
 // 호스트가 문으로 들어오는 집: 플레이어를 현관으로 부르기 전에, 앉은 채로 90초를 기다린다(그때 호스트가 나간다)
 const GAP=90000;
-function hostGap(box,tok){return new Promise(res=>{if(window.__FAST&&!window.__WAITMID){res();return;}box.textContent='';typeLine(box,'[아직 일어나지 마세요 · 오늘 찾은 종이를 무릎 위에 모아 두세요 · 제일 마음에 든 건 어느 거예요?]','sfx');
+function hostGap(box,tok){return new Promise(res=>{if(window.__FAST&&!window.__WAITMID){res();return;}box.textContent='';typeLine(box,'[아직 일어나지 마세요 · 편지를 한 번 더 읽어도 좋아요 · 제일 마음에 든 줄은 어느 거예요?]','sfx');
   const p=document.createElement('div');p.className='small';p.id='gapNote';p.textContent='1분 30초쯤 뒤에 문패가 다시 부를게요.';box.appendChild(p);const t0=Date.now();const iv=setInterval(()=>{if(tok!==SCR||Date.now()-t0>=GAP){clearInterval(iv);p.remove();res();}},400);});}
 function waitMidnight(box,tok){return new Promise(async res=>{const left=()=>S.deadline?S.deadline-Date.now():0;const tm=$('#timer');
   if((!S.deadline||left()<=3000)||(window.__FAST&&!window.__WAITMID)){if(!S.timedOut)tm.textContent='23:59';await sleep(1600);res(!!S.timedOut||(!!S.deadline&&left()<=0));return;}
-  typeLine(box,S.hostAppear==='door'?'[조금만 더 기다려요]':'[오늘 찾은 종이들을 한데 모아 두세요 · 제일 마음에 든 건 어느 거예요?]','sfx');const r=document.createElement('div');r.className='row';const c=document.createElement('span');c.className='small';const b=document.createElement('button');b.type='button';b.className='btn ghost small';b.id='midSkip';b.textContent='자정까지 기다리지 않고 넘기기';
+  typeLine(box,S.hostAppear==='door'?'[조금만 더 기다려요]':'[편지와 문패 카드를 손에 들고 계세요 · 펜과 테이프도]','sfx');const r=document.createElement('div');r.className='row';const c=document.createElement('span');c.className='small';const b=document.createElement('button');b.type='button';b.className='btn ghost small';b.id='midSkip';b.textContent='자정까지 기다리지 않고 넘기기';
   const fin=v=>{clearInterval(iv);r.remove();res(v);};
   const tick=()=>{if(tok!==SCR){fin(false);return;}const l=left();if(l<=0){fin(true);return;}const m=Math.floor(l/60000),sec=Math.floor(l%60000/1000);c.textContent='자정까지 '+m+'분 '+String(sec).padStart(2,'0')+'초';tm.textContent='23:'+String(59-Math.min(59,m)).padStart(2,'0');};
   const iv=setInterval(tick,500);b.onclick=()=>fin(left()<=0);r.append(c,b);box.appendChild(r);tick();});}
 // "…누구세요?" 뒤, 아무 지시 없이 건반만 켜진다. 플레이어가 스스로 노래를 떠올린다. 일곱 음이 맞는 순간 저장한다.
 const EGH=['오늘 당신이 찾은 것 중에, 소리로 남은 게 있었죠.','✿ 울타리 안의 양들이요.','도 도 솔 솔 라 라 솔'];
 function endGive(){return new Promise(res=>{if(S.endGiven){res();return;}const tok=SCR;const P=$('#endGive'),hb=$('#egHintBtn'),hp=$('#egHint');P.hidden=false;hp.hidden=true;hp.textContent='';
-  let n=0,seq=[],cnt=0,last=Date.now();const hint=()=>{if(n>=EGH.length)return;hp.hidden=false;hp.textContent=EGH[n++];if(n>=EGH.length)hb.hidden=true;last=Date.now();};hb.hidden=false;hb.onclick=hint;const dp=$('#egDisp');dp.textContent='· · · · · · ·';
+  let n=0,seq=[],cnt=0,last=Date.now();const hint=()=>{if(n>=EGH.length)return;hp.hidden=false;hp.textContent=EGH[n++];if(n>=EGH.length)hb.hidden=true;last=Date.now();};hb.hidden=false;hb.textContent='힌트';hb.onclick=hint;const dp=$('#egDisp');dp.textContent='· · · · · · ·';
   const fin=()=>{clearInterval(t);P.hidden=true;res();};
   const t=setInterval(()=>{if(tok!==SCR){fin();return;}if(n<1&&Date.now()-last>60000)hint();},400);
   buildPiano($('#egPiano'),i=>{if(S.endGiven)return;pianoNote(PIANO[i][1]);last=Date.now();seq.push(i);cnt++;const s=seq.slice(-7);{const q=s.map(k=>PIANO[k][0]);while(q.length<7)q.push('·');dp.textContent=q.join(' ');}
     if(s.length===7&&s.every((v,j)=>v===TUNE[j])){S.endGiven=true;save();setTimeout(fin,window.__FAST?0:900);return;}
     if(cnt%14===0){hb.classList.remove('pulse');void hb.offsetWidth;hb.classList.add('pulse');}});});}
-// 오늘 찾은 종이를 한 장씩 펼쳐 플레이어가 소리 내어 들려준다(음성 인식·판정 없음). 다 잊은 문패는 들은 것만 안다.
-// 세 장 뒤에 '마지막 밤' 한 장이 혼자 남는다: 욕실에서 찾은, 문패에게 온 종이.
-function endCards(box,my,sayIn){return new Promise(async res=>{const tok=SCR;const P=$('#endCards');P.hidden=false;const gone=()=>tok!==SCR;const told={};
-  const tap=(bs)=>new Promise(r=>{const t=setInterval(()=>{if(gone()){clearInterval(t);r(null);}},300);bs.forEach(([b,v])=>b.onclick=()=>{clearInterval(t);r(v);});});
-  const mk=(cls,t)=>{const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=t;return b;};
-  const open=async(sym,t,sub,label)=>{P.textContent='';const d=document.createElement('div');d.className='paper big';const i=document.createElement('small');i.textContent=sym;const b=document.createElement('b');b.textContent=t;d.append(i,b);sub.filter(Boolean).forEach(x=>{const s=document.createElement('span');s.textContent=x;d.appendChild(s);});P.appendChild(d);
-    await sleep(1500);if(gone())return;const k=mk('btn',label);P.appendChild(k);await tap([[k,1]]);k.remove();};
-  const L=[['r_home','◆','우리 집',[]],['ra_time','✦','네 시 이십 분',[]],['ra_day','▲',firstDay(),[dkLabel(),S.realDay]]];
-  while(Object.keys(told).length<3&&!gone()){
-    P.textContent='';const bs=L.map((c,i)=>{const b=mk('paper'+(told[i]?' told':''),c[1]+' '+c[2]);b.disabled=!!told[i];P.appendChild(b);return [b,i];}).filter(([b])=>!b.disabled);
-    const i=await tap(bs);if(i==null||gone())break;const c=L[i];told[i]=true;await open(c[1],c[2],c[3],'들려줬어요');if(gone())break;await sayIn(box,c[0],my);
-    if(c[0]==='ra_time'&&(S.hostNotes||{}).window&&!gone()){typeLine(box,'“'+S.hostNotes.window+'”','hnote',my);await sleep(2500);}}
-  if(!gone()){P.textContent='';await sleep(2000);if(!gone())await open('●','마지막 밤',[],'들려줬어요');
-    if(!gone())await sayIn(box,'r_last1',my);if(!gone()){const k=mk('btn','당신한테요');P.appendChild(k);await tap([[k,1]]);P.textContent='';await sleep(2500);}
-    if(!gone())await sayIn(box,'r_last2',my);if(!gone()){await sleep(1800);S.endTold=true;save();}}
+// 뒷소절: 앱이 대신 치지 않는다. 옆 사람이 잇거나(플레이어가 이어도 된다), 여기까지만 안다고 말할 수 있다. 틀린 음은 소리만 난다
+function endNext(box,my,sayIn){return new Promise(res=>{const tok=SCR;const P=$('#endGive'),h=$('#egHint'),b=$('#egHintBtn'),dp=$('#egDisp');P.hidden=false;h.hidden=true;b.hidden=true;b.textContent='여기까지만 알아요';dp.textContent='';let seq=[],over=false;const t0=Date.now();
+  const fin=async own=>{if(over)return;over=true;clearInterval(t);if(tok!==SCR){res();return;}S.songDone=true;S.songOwn=own;save();await sleep(900);P.hidden=true;b.textContent='힌트';if(tok===SCR){await sayIn(box,own?'fx3':'fx4',my);await sleep(1200);}res();};
+  const t=setInterval(()=>{if(tok!==SCR){clearInterval(t);res();return;}if(b.hidden&&Date.now()-t0>(window.__FAST?0:12000)){h.hidden=false;h.textContent='뒤를 아는 사람이, 옆에 있을지도 몰라요.';b.hidden=false;}},300);
+  b.onclick=()=>fin(false);
+  buildPiano($('#egPiano'),i=>{if(over)return;pianoNote(PIANO[i][1]);seq.push(i);dp.textContent=seq.slice(-7).map(k=>PIANO[k][0]).join(' ');const s=seq.slice(-7);if(s.length===7&&s.every((v,j)=>v===TUNE2[j]))fin(true);});});}
+// 편지 한 줄을 소리 내어 들려준다(음성 인식·판정 없음) → 문패에게 온 ● 한 장 → 선이 지나지 않은 다섯 글자
+const GRID='또지들마려막줄밤게',LINE=[3,1,5,7];
+function endRead(box,my,sayIn){return new Promise(async res=>{const tok=SCR;const P=$('#endCards');const gone=()=>tok!==SCR;
+  const tap=label=>new Promise(r=>{const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=label;P.appendChild(b);const t=setInterval(()=>{if(gone()){clearInterval(t);r();}},300);b.onclick=()=>{clearInterval(t);b.remove();r();};});
+  const lamp=()=>{const l=document.createElement('div');l.className='lamp';l.textContent='편지를 이 빛에 비춰 읽어도 돼요';P.appendChild(l);};
+  P.textContent='';P.hidden=false;lamp();await tap('들려줬어요');P.textContent='';if(!gone())await sayIn(box,'rb1',my);await sleep(1500);
+  if(!gone()){const d=document.createElement('div');d.className='paper big';const i=document.createElement('small');i.textContent='●';const b=document.createElement('b');b.textContent='마지막 밤';d.append(i,b);P.appendChild(d);await sayIn(box,'r_last1',my);}
+  if(!gone())await tap('당신한테요');P.textContent='';if(!gone()){await sayIn(box,'rl2',my);await nineCells(P,tok);}
+  if(!gone()){await sleep(700);await sayIn(box,'rl3',my);await sleep(2600);if(!gone()){S.endTold=true;save();}}
   P.hidden=true;res();});}
+// 욕실에서 그은 선을 그대로 띄운다. 지나간 네 글자는 흐려지고, 남은 칸을 누르면 밝아진다(순서는 안 따진다)
+function nineCells(P,tok){return new Promise(res=>{const g=document.createElement('div');g.className='nine';const left=[];
+  [...GRID].forEach((ch,i)=>{const b=document.createElement('button');b.type='button';b.textContent=ch;if(LINE.includes(i)){b.className='past';b.disabled=true;}else left.push(b);g.appendChild(b);});
+  const v=document.createElementNS('http://www.w3.org/2000/svg','svg');v.setAttribute('viewBox','0 0 3 3');v.innerHTML='<polyline points="'+LINE.map(i=>(i%3+.5)+' '+(Math.floor(i/3)+.5)).join(' ')+'"/>';g.appendChild(v);P.appendChild(g);
+  const h=document.createElement('p');h.className='small center';P.appendChild(h);let n=0;const lit=b=>{if(b.classList.contains('lit'))return;b.classList.add('lit');tone(660+n*70,.5,{gain:.06});n++;if(n===left.length){clearInterval(t);setTimeout(res,window.__FAST?0:1200);}};
+  left.forEach(b=>b.onclick=()=>lit(b));const t0=Date.now();const t=setInterval(()=>{if(tok!==SCR){clearInterval(t);res();return;}const e=Date.now()-t0;if(e>20000&&!h.textContent)h.textContent='선이 지나지 않은 글자가 남아 있어요.';if(e>40000){const b=left.find(x=>!x.classList.contains('lit'));if(b&&Math.floor(e/1000)%2===0)lit(b);}},900);});}
 // 호스트 신호: 플레이어가 들려준 노래를 '문이 열렸어요'를 누를 때까지 9초마다(최대 8번, 이웃 배려) 되풀이한다. 45초 뒤엔 건너뛸 수 있다.
 function doorSignal(box){return new Promise(res=>{typeLine(box,'[문에서 한 걸음 물러나 주세요 · ♪]','sfx');const r=document.createElement('div');r.className='row';
   const a=document.createElement('button');a.type='button';a.className='btn small';a.textContent='문이 열렸어요';const b=document.createElement('button');b.type='button';b.className='btn ghost small';b.textContent='아무도 안 와요';b.hidden=true;
@@ -1415,12 +1423,12 @@ function eyeLoop(my){
         if(!scanCan)scanCan=document.createElement('canvas');if(scanCan.width!==sw||scanCan.height!==sh){scanCan.width=sw;scanCan.height=sh;}
         const sx=scanCan.getContext('2d',{willReadFrequently:true});sx.drawImage(v,0,0,sw,sh);
         const q=window.jsQR(sx.getImageData(0,0,sw,sh).data,sw,sh,{inversionAttempts:'dontInvert'});
-        if(q&&/^MP7-[AD]$/.test(q.data)){const id=q.data.slice(4);const L=q.location;const sc=p=>({x:p.x/k,y:p.y/k});
+        if(q&&/^MP7-A$/.test(q.data)){const id=q.data.slice(4);const L=q.location;const sc=p=>({x:p.x/k,y:p.y/k});
           const nl={o:sc(L.topLeftCorner),a:sc(L.topRightCorner),b:sc(L.bottomLeftCorner),t:Date.now()};const pl=eyeLoc[id];
           if(pl&&Date.now()-pl.t<400)['o','a','b'].forEach(p=>{nl[p]={x:pl[p].x*.45+nl[p].x*.55,y:pl[p].y*.45+nl[p].y*.55};});
           eyeLoc[id]=nl;}
       }
-      let shown=null;for(const id of ['A','D']){const L=eyeLoc[id];if(L&&Date.now()-L.t<900){shown=id;break;}}
+      let shown=null;for(const id of ['A']){const L=eyeLoc[id];if(L&&Date.now()-L.t<900){shown=id;break;}}
       tint(x,cv,shown);
       if(shown){const L=eyeLoc[shown];x.save();x.setTransform((L.a.x-L.o.x)/100,(L.a.y-L.o.y)/100,(L.b.x-L.o.x)/100,(L.b.y-L.o.y)/100,L.o.x,L.o.y);OVER[shown](x,performance.now());x.restore();
         if(shown==='A')legend(x,cv);seen(shown);}
@@ -1430,30 +1438,25 @@ function eyeLoop(my){
   }catch(e){stopCam();eyeFallback();return;}
   eyeRAF=requestAnimationFrame(()=>eyeLoop(my));
 }
-function tint(x,cv,id){x.save();x.setTransform(1,0,0,1,0,0);x.fillStyle=id==='A'?'rgba(10,30,120,.32)':id==='D'?'rgba(40,20,0,.3)':'rgba(0,10,20,.3)';x.fillRect(0,0,cv.width,cv.height);x.restore();}
+function tint(x,cv,id){x.save();x.setTransform(1,0,0,1,0,0);x.fillStyle=id==='A'?'rgba(10,30,120,.32)':'rgba(0,10,20,.3)';x.fillRect(0,0,cv.width,cv.height);x.restore();}
 function legend(x,cv){x.save();x.setTransform(1,0,0,1,0,0);const w=Math.min(cv.width*.6,420),h=Math.max(12,cv.height*.025),lx=(cv.width-w)/2,ly=cv.height-h*3.2;
   const g=x.createLinearGradient(lx,0,lx+w,0);[0,.25,.5,.75,1].forEach(p=>{g.addColorStop(p,'rgb('+heatCol(p)+')');});x.fillStyle=g;x.fillRect(lx,ly,w,h);
   x.font='600 '+Math.round(h*1.1)+'px sans-serif';x.fillStyle='#fff';x.textAlign='left';x.fillText('차가움',lx,ly-h*.4);x.textAlign='right';x.fillText('따뜻함',lx+w,ly-h*.4);x.restore();}
-const EYE_MSG={A:'…손의 온기가 남아 있어요.',D:'…제 얼굴이에요.'};
+const EYE_MSG={A:'…손의 온기가 남아 있어요.'};
 function seen(id){$('#eyeMsg').textContent=EYE_MSG[id];
-  if(!S.eyeSeen[id]){S.eyeSeen[id]=true;save();sfx.bell();}if(id==='D'){if(S.nameFilled)$('#eyeMsg').textContent='…이름이 있네요.';else plateSeenNow();}}
+  if(!S.eyeSeen[id]){S.eyeSeen[id]=true;save();sfx.bell();}}
 function heatCol(h){const st=[[40,70,255],[150,60,255],[255,60,80],[255,170,60],[255,250,220]];const p=Math.min(.999,Math.max(0,h))*(st.length-1),i=Math.floor(p),f=p-i;const a=st[i],b=st[i+1];return a.map((v,j)=>Math.round(v+(b[j]-v)*f));}
 const OVER={
   A:(x,t)=>{S.code.door.forEach((d,i)=>{const [r,c]=kpRC(d);const cx=(1.55+.62*c)*100,cy=(.2+.62*r)*100;const col=heatCol([.04,.36,.66,.98][i]);
       const g=x.createRadialGradient(cx,cy,0,cx,cy,27);g.addColorStop(0,'rgba('+col+',.92)');g.addColorStop(.6,'rgba('+col+',.5)');g.addColorStop(1,'rgba('+col+',0)');
       x.fillStyle=g;x.beginPath();x.ellipse(cx,cy+2,27,25,0,0,Math.PI*2);x.fill();});
     KP.forEach((row,r)=>row.forEach((k,c)=>{const cx=(1.55+.62*c)*100,cy=(.2+.62*r)*100;x.font='700 22px monospace';x.textAlign='center';x.lineWidth=4;x.strokeStyle='rgba(0,0,0,.75)';x.strokeText(k,cx,cy+8);x.fillStyle='#fff';x.fillText(k,cx,cy+8);}));},
-  D:(x,t)=>{const glow=.6+.4*Math.sin(t/400);x.textAlign='center';x.shadowColor='rgba(255,230,170,'+glow+')';x.shadowBlur=14;x.fillStyle='rgba(60,35,5,.92)';
-    if(!S.mem.meta){x.font='700 22px serif';x.fillText('…',277,80);return;}
-    if(S.nameFilled){x.font='800 26px serif';x.fillText(S.guest||'',277,100);x.font='700 13px serif';x.fillText('이 이름부터 읽을게요.',277,S.guest?126:96);}
-    else{x.font='700 14px serif';x.fillText('…이름 칸이 비어 있어요.',277,90);}
-    },
 };
 // 카메라를 못 쓰거나 카드를 못 잡을 때: 카드 그림을 화면에 그리고 같은 덮개를 보여 준다
 function eyeFallback(){
   $('#eyeBox').hidden=false;$('#eyeNoCam').hidden=true;$('#eyeTorch').hidden=true;$('#eyeYes').hidden=true;
   $('#eyeMsg').textContent='카메라 없이 볼게요. 카드를 고르면 문패의 눈으로 본 모습을 보여 드려요.';
-  const cards=[['A','☾ 현관 도어락 카드']];if(S.mem.meta||S.nameFilled)cards.push(['D','✕ 문패 카드']);
+  const cards=[['A','☾ 현관 도어락 카드']];
   $('#eyeCards').hidden=false;chipGroup('#eyeCards',cards,null,id=>{const y=$('#eyeYes');y.hidden=true;if(id==='A'&&!S.eyeSeen.A){$('#eyeMsg').textContent='☾ 종이를 손에 들고 있나요? 쪽지와 같이 봐야 풀려요.';y.hidden=false;y.onclick=()=>{y.hidden=true;drawFallback('A');};return;}drawFallback(id);});
   const cv=$('#eyeCan');cv.width=640;cv.height=440;const x=cv.getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#000';x.fillRect(0,0,640,440);
 }
@@ -1465,29 +1468,27 @@ const BASE={
   A:x=>{x.fillStyle='#fff';x.fillRect(0,0,100,100);x.fillStyle='#111';for(let i=0;i<7;i++)for(let j=0;j<7;j++)if((i*7+j)%3===0||i===0||j===0||i===6||j===6)x.fillRect(j*14.3,i*14.3,13,13);
     x.fillStyle='#11161b';x.fillRect(115,-12,200,260);KP.forEach((row,r)=>row.forEach((k,c)=>{const cx=(1.55+.62*c)*100,cy=(.2+.62*r)*100;x.fillStyle='#1d262e';x.strokeStyle='#3a4752';x.lineWidth=3;x.beginPath();x.arc(cx,cy,24,0,Math.PI*2);x.fill();x.stroke();}));
     x.textAlign='left';x.fillStyle='#1d2730';x.font='700 17px sans-serif';x.fillText('현관 도어락',0,133);},
-  D:x=>{const g=x.createLinearGradient(125,0,430,155);g.addColorStop(0,'#d8b46a');g.addColorStop(.55,'#b58a3e');g.addColorStop(1,'#8a6526');x.fillStyle=g;x.strokeStyle='#6e5020';x.lineWidth=5;x.fillRect(125,0,305,155);x.strokeRect(125,0,305,155);
-    x.textAlign='left';x.fillStyle='#1d2730';x.font='700 17px sans-serif';x.fillText('문패',0,133);},
 };
 
 /* ---------- 설문 (엔딩 뒤 한 번만) ---------- */
 function survey(){
   begin('s-survey');releaseAwake();
   const box=$('#sFun');box.textContent='';['별로','조금','괜찮음','재미있음','최고'].forEach((t,i)=>{const b=document.createElement('button');b.type='button';const bb=document.createElement('b');bb.textContent=i+1;b.append(bb,document.createTextNode(t));b.setAttribute('aria-pressed',S.survey.fun===i+1?'true':'false');b.onclick=()=>{S.survey.fun=i+1;save();box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));};box.appendChild(b);});
-  const MOM=[['door','도어락 손의 온기'],['fridge','반으로 접어 빛에 비추기'],['bath','거울 김과 아홉 칸'],['closet','겉옷 이름표와 첫날'],['window','커튼 접기'],['bed','양 악보 피아노'],['box','상자 자리와 번호'],['plate','문패 카드'],['gift','선물 찾기'],['ending','…누구세요? 뒤의 건반']];
+  const MOM=[['door','도어락 손의 온기'],['fridge','반으로 접어 빛에 비추기'],['bath','거울 김과 아홉 칸'],['closet','겉옷 이름표'],['window','커튼 접기'],['bed','양 악보 피아노'],['box','세 장 겹치기'],['letter','상자 속 편지'],['gift','선물 찾기'],['ending','…누구세요? 와 노래'],['again','또 들려줄게'],['name','이름']];
   chipGroup('#sBest',MOM,S.survey.best,v=>{S.survey.best=v;save();});
   chipGroup('#sWorst',MOM,S.survey.worst,v=>{S.survey.worst=v;save();});
   chipGroup('#sStory',[['moved','이해되고 찡했다'],['ok','이해는 됐다'],['lost','잘 모르겠다']],S.survey.story,v=>{S.survey.story=v;save();});
   chipGroup('#sDiff',[['easy','너무 쉬움'],['good','적당'],['hard','어려움'],['vhard','너무 어려움']],S.survey.diff,v=>{S.survey.diff=v;save();});
   chipGroup('#sEye',[['cam','카메라로 잘 됨'],['camBad','카메라가 잘 안 잡힘'],['fb','카메라 없이 봄'],['none','안 씀']],S.survey.eye,v=>{S.survey.eye=v;save();});
   chipGroup('#sCmp',[['worse','카페보다 별로'],['same','비슷함'],['better','카페보다 좋음']],S.survey.cmp,v=>{S.survey.cmp=v;save();});
+  chipGroup('#sNps',[...Array(11).keys()].map(i=>[i,String(i)]),S.survey.nps,v=>{S.survey.nps=v;save();});
   chipGroup('#sPrice',[['0','무료만'],['3900','3,900원'],['9900','9,900원'],['14900','14,900원'],['19900','19,900원'],['24900','24,900원 이상']],S.survey.price,v=>{S.survey.price=v;save();});
 }
-$('#nps').oninput=e=>$('#npsV').textContent=e.target.value;
 $('#saveBtn').onclick=async()=>{
-  const rec={ts:new Date().toISOString(),version:'v1.9.1',dateKind:S.dateKind,boxKind:S.boxKind,occasion:!!S.occasion,hostMode:S.hostAppear||false,hostNotes:Object.keys(S.hostNotes||{}).filter(k=>S.hostNotes[k]).length,realDay:!!S.realDay,hostCame:!!S.hostCame,limitMin:S.limit,timedOut:!!S.timedOut,minutes:S.startedAt&&S.endedAt?Math.round((S.endedAt-S.startedAt)/60000):null,
+  const rec={ts:new Date().toISOString(),version:'v2.0',rel:S.rel,boxKind:S.boxKind,hostMode:S.hostAppear||false,hostCame:!!S.hostCame,signed:!!S.sign&&S.sign.w===600,songOwn:!!S.songOwn,foundIn:S.foundIn,limitMin:S.limit,timedOut:!!S.timedOut,minutes:S.startedAt&&S.endedAt?Math.round((S.endedAt-S.startedAt)/60000):null,
     lockMode:S.lockMode,mirrorOK:S.mirrorOK,gift:S.gift.on,photos:SPOTS.filter(k=>!!getImg(k)).length,eye:S.eye,eyeSeen:S.eyeSeen,times:S.times,hints:S.hints,wrong:S.wrong,order:S.found,
     fun:S.survey.fun||null,best:S.survey.best||null,worst:S.survey.worst||null,story:S.survey.story||null,diff:S.survey.diff||null,eyeUse:S.survey.eye||null,compare:S.survey.cmp||null,price:S.survey.price||null,
-    nps:+$('#nps').value,memo:$('#memo').value.slice(0,1500),muted:!!S.muted,bgm:BGM.on,host:location.hostname};
+    nps:S.survey.nps==null?null:S.survey.nps,memo:$('#memo').value.slice(0,1500),muted:!!S.muted,bgm:BGM.on,host:location.hostname};
   $('#saveBtn').disabled=true;$('#saveMsg').textContent='저장 중…';
   let ok=false;if(DB){try{await DB.collection('feedback').add(rec);ok=true;}catch(e){ok=false;}}
   if(ok){$('#saveMsg').textContent='저장했어요. 플레이해 주셔서 고마워요. 이번엔 당신이 숨길 차례예요 — 역할을 바꾸는 2편을 준비하고 있어요.';clearSave();}
@@ -1502,16 +1503,17 @@ if(/KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|DaumApps|everytimeApp/i.te
 
 /* ---------- 이어하기 ---------- */
 function resumeStep(){const REC={'s-door':'door','s-fridge':'fridge','s-bath':'bath','s-closet':'closet','s-window':'window','s-bed':'bed','s-meta':'meta'};
+  if(S.step==='s-name'&&S.sign)S.step=nextAfter();
   if(S.pend&&MEM[S.pend])S.step='s-mem';
   else if(S.step==='s-mem')S.step=nextAfter();
   else if(REC[S.step]&&S.mem[REC[S.step]])S.step=nextAfter();
   enter(S.step);if(inGame()){timerStart();bgmStart();keepAwake();}}
-// v1.9 이전 저장은 키트와 이야기가 달라 이어서 할 수 없다(새 준비를 시작하기 전까지 지우지 않는다)
+// v2.0 이전 저장은 키트와 이야기가 달라 이어서 할 수 없다(새 준비를 시작하기 전까지 지우지 않는다)
 if(!load()){try{if(localStorage.getItem(OLDKEY))$('#oldSave').hidden=false;}catch(e){}}
 const saved=load();
-if(saved){SPOTS.forEach(k=>{saved.spot=saved.spot||{};if(!saved.spot[k])saved.spot[k]={where:'',fx:.5,fy:.5,hid:false};});saved.hostNotes=saved.hostNotes||{};$('#resumeBtn').hidden=false;$('#resumeBtn').className='btn';$('#goSetup').className='btn ghost';$('#goSetup').textContent='처음부터 새로 준비';$('#s-start').insertBefore($('#resumeBtn'),$('#goSetup'));$('#resumeBtn').onclick=()=>{S=saved;setMuted(!!S.muted);unlockAudio();
+if(saved){SPOTS.forEach(k=>{saved.spot=saved.spot||{};if(!saved.spot[k])saved.spot[k]={where:'',fx:.5,fy:.5,hid:false};});$('#resumeBtn').hidden=false;$('#resumeBtn').className='btn';$('#goSetup').className='btn ghost';$('#goSetup').textContent='처음부터 새로 준비';$('#s-start').insertBefore($('#resumeBtn'),$('#goSetup'));$('#resumeBtn').onclick=()=>{S=saved;setMuted(!!S.muted);unlockAudio();
   if(!STEPS.includes(S.step))S.step='s-setup';
-  if(S.step==='s-setup'){S.setupTab=eveDone()?'day':'eve';const c=S.setupTab;enter('s-setup');goStep(c==='day'?'5':'1',c);return;}
+  if(S.step==='s-setup'){S.setupTab=eveDone()?'day':'eve';const c=S.setupTab;enter('s-setup');goStep(c==='day'?'4':'1',c);return;}
   if(S.step==='s-hand'){enter(S.step);return;}
   preloadRest();S.seen=S.seen||{};
   if(S.pausedAt&&inGame()){show(S.step);timerStart();restShow();return;}

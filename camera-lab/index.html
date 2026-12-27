@@ -245,14 +245,14 @@ function flat(){fit(960,600);const map=(u,v)=>[u*960,v*600];ctx.fillStyle='#fff'
 
 /* ---------- 2. 김 서린 유리: 움직인 자리만 닦인다 ---------- */
 // 난이도: RUB 한 번 스칠 때 닦이는 양, AREA 한꺼번에 닦을 수 있는 넓이(칸), BACK 김이 다시 다 서리는 데 걸리는 초
-const RUB=.16,AREA=70,BACK=14,WORD=[['두',110,130],['번',610,300],['째',110,620],['칸',610,830]];
+const RUB=.18,AREA=200,BACK=17,WORD=[['두',130,160],['번',590,315],['째',140,590],['칸',585,800]];
 const GC=36,GR=48;let fogT=0,fog,motion,mcan,fcan,touches=[],shakeT=0;
 function fogStart(){fog=new Float32Array(GC*GR).fill(1);fogT=performance.now();motion=Eye.Motion(GC,GR);touches=[];shakeT=0;fcan=document.createElement('canvas');fcan.width=GC;fcan.height=GR;mcan=null;fit(720,960);say('폰을 세워 두고, 유리 앞에 서 보세요.');}
 // 글자는 김이 SHOW보다 옅어진 칸에서만 나온다. 그 전에는 희미하게도 비치지 않는다
-const SHOW=.55,ink=v=>Math.max(0,Math.min(1,(SHOW-v)/.3));let words=null;
+const SHOW=.65,ink=v=>Math.max(0,Math.min(1,(SHOW-v)/.3));let words=null;
 function behind(){
   if(!words){words=document.createElement('canvas');words.width=720;words.height=960;}
-  const ctx=words.getContext('2d'),fx=fcan.getContext('2d'),im=fx.createImageData(GC,GR);ctx.clearRect(0,0,720,960);ctx.save();ctx.fillStyle='#ffe3a3';ctx.shadowColor='#000';ctx.shadowBlur=18;ctx.font='700 130px "Apple SD Gothic Neo","Malgun Gothic",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+  const ctx=words.getContext('2d'),fx=fcan.getContext('2d'),im=fx.createImageData(GC,GR);ctx.clearRect(0,0,720,960);ctx.save();ctx.fillStyle='#ffe3a3';ctx.shadowColor='#000';ctx.shadowBlur=18;ctx.font='700 150px "Apple SD Gothic Neo","Malgun Gothic",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
   WORD.forEach(a=>ctx.fillText(...a));ctx.restore();
   for(let i=0;i<fog.length;i++)im.data[i*4+3]=ink(fog[i])*255;fx.putImageData(im,0,0);
   ctx.save();ctx.globalCompositeOperation='destination-in';ctx.imageSmoothingQuality='high';ctx.drawImage(fcan,0,0,720,960);ctx.restore();view.getContext('2d').drawImage(words,0,0);}
